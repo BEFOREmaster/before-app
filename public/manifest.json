@@ -1,0 +1,25 @@
+{
+  "name": "알린 (ALIN) — 1분 AI 영양제 시간표",
+  "short_name": "알린",
+  "description": "지금 먹는 영양제, 같이 먹어도 될까요? 성분·함량 비교 · 하루 섭취 시간표 · 병용 주의",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4F6F9",
+  "theme_color": "#0284c7",
+  "orientation": "portrait",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.vercel.before_health.twa",
+      "sha256_cert_fingerprints": [
+        "D1:BD:94:EC:AF:57:69:65:EF:F9:EF:CF:77:73:8A:2F:AC:5D:A3:90:31:24:AB:24:B3:D7:66:C8:23:91:92:94"
+      ]
+    }
+  }
+]

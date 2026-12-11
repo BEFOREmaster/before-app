@@ -1,3 +1,5 @@
+export type PersonaId = "save" | "gift" | "best";
+
 export interface RegretItem {
   level: "높음" | "주의";
   title: string;
@@ -43,8 +45,17 @@ export interface StoreItem {
   url: string;
 }
 
+export interface ScoreBreakdown {
+  ingredients: number;
+  satisfaction: number;
+  convenience: number;
+}
+
 export interface BeforeReport {
   queryKey: string;
+  persona: PersonaId;
+  personaLabel: string;
+  oneLineVerdict: string;
   cached: boolean;
   category: string;
   brand: string;
@@ -53,6 +64,9 @@ export interface BeforeReport {
   imageUrl: string;
   officialUrl: string;
   baseScore: number;
+  scores?: ScoreBreakdown;
+  ingredientNote?: string;
+  trendBadge?: string;
   conditions: ConditionGroup[];
   regrets: RegretItem[];
   pros: string[];

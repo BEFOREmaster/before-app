@@ -1,4 +1,4 @@
--- BEFORE 월 0원 운영을 위한 7일 캐싱 테이블 (Supabase SQL Editor에서 1회 실행)
+-- 알린 (ALIN) 월 0원 운영을 위한 7일 캐싱 테이블 (Supabase SQL Editor에서 1회 실행)
 create table if not exists public.product_reports (
   id uuid primary key default gen_random_uuid(),
   query_key text unique not null,

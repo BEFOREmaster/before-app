@@ -1,6 +1,6 @@
 {
-  "name": "before-zero-cost-app",
-  "version": "1.0.1",
+  "name": "alin-app-v50",
+  "version": "5.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",

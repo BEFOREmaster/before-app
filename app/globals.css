@@ -2,17 +2,47 @@
 @tailwind components;
 @tailwind utilities;
 
-.liquid-glass {
-  background: rgba(255, 255, 255, 0.74);
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.68);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+:root {
+  --alin-bg: #f4f6f9;
+  --alin-card: #ffffff;
+  --alin-ink: #111827;
+  --alin-blue: #0284c7;
+  --alin-green: #10b981;
 }
 
-.glass-sheet {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(28px) saturate(190%);
-  -webkit-backdrop-filter: blur(28px) saturate(190%);
-  box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.1);
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: #f4f6f9;
+  color: #111827;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  overscroll-behavior-y: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 알린 공통 카드 */
+@layer components {
+  .alin-card {
+    @apply rounded-3xl border border-white bg-white shadow-[0_4px_16px_rgba(15,23,42,0.05)];
+  }
+
+  .alin-tap {
+    @apply transition active:scale-[0.98];
+  }
 }

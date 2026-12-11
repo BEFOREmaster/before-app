@@ -1,15 +1,35 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "BEFORE — 결제 전 후회 방지 통합 검색",
-  description: "유튜브 실사용 · 네이버 후기 · 최저가 페이백 체감가를 월 0원 무료 스택으로 통합 검증",
+  title: "알린 (ALIN) — 지금 먹는 영양제, 같이 먹어도 될까요?",
+  description:
+    "1분 AI 영양제 정리. 건강기능식품·기초 비타민·프로틴·다이어트 200+종 성분·함량 비교, 맞춤 TOP 5, 하루 섭취 시간표와 병용 주의까지 한 번에 확인하세요.",
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "알린",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0284c7",
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ko">
-      <body className="min-h-screen bg-[#ECECEE] text-[#1D1D1F] antialiased">{children}</body>
+      <head>
+        <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+      </head>
+      <body className="min-h-screen bg-[#F4F6F9] text-[#111827] antialiased selection:bg-sky-500/15">
+        {children}
+      </body>
     </html>
   );
 }
