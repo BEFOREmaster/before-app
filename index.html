@@ -314,7 +314,7 @@ body {
   border-radius: 3px 3px 2px 2px;
   background: var(--card);
   box-shadow: 0 0 0 1px var(--line-strong), 0 20px 40px -22px rgba(0,0,0,.45);
-  transform: translateY(calc(var(--p) * -72%)) scale(calc(1 + var(--p) * .04));
+  transform: translateY(calc(var(--lift, 0) * -72%)) scale(calc(1 + var(--lift, 0) * .04));
   transition: background .5s ease;
   pointer-events: none;
   will-change: transform;
@@ -2313,7 +2313,10 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
   function applyP(p) {
     progress = Math.max(0, Math.min(1, p));
     gate.style.setProperty('--p', progress.toFixed(4));
-    var s = Math.max(0, Math.min(1, (progress - 0.4) / 0.6));
+    var lift = Math.min(1, progress / 0.85);
+    lift = lift * lift * (3 - 2 * lift);
+    gate.style.setProperty('--lift', lift.toFixed(4));
+    var s = Math.max(0, Math.min(1, (progress - 0.3) / 0.62));
     s = s * s * (3 - 2 * s);
     var h = env ? env.offsetHeight : 389;
     gate.style.setProperty('--slide', (s * h * 0.36).toFixed(1) + 'px');
