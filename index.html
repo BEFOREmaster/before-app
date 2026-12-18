@@ -57,6 +57,10 @@
 
   --wax: #8a2739;
   --wax-hi: #b85064;
+  --wax-deep: #56111f;
+  --lining: radial-gradient(120% 95% at 50% 0%, #ecd8ba 0%, #d6bb93 62%, #c4a67c 100%);
+  --env-paper: linear-gradient(170deg, #fdf7ec 0%, #f1e0c8 58%, #e7d2b3 100%);
+  --env-flap: linear-gradient(165deg, #fffbf2 0%, #f6e8d2 55%, #ead6b8 100%);
   --btn-bg: #3a2b1c;
   --btn-ink: #fbf3e6;
   --shadow: 0 30px 66px -38px rgba(74,50,18,.5);
@@ -92,6 +96,10 @@
 
   --wax: #6d1a2a;
   --wax-hi: #8f3344;
+  --wax-deep: #430d18;
+  --lining: radial-gradient(120% 95% at 50% 0%, #0b1226 0%, #050810 70%, #02040a 100%);
+  --env-paper: linear-gradient(170deg, #1c2950 0%, #131c3c 55%, #0b1229 100%);
+  --env-flap: linear-gradient(165deg, #22315c 0%, #172346 55%, #0e1733 100%);
   --btn-bg: #d9b878;
   --btn-ink: #0f1730;
   --shadow: 0 34px 74px -40px rgba(0,0,0,.92);
@@ -123,6 +131,10 @@
 
   --wax: #7a444c;
   --wax-hi: #9d666e;
+  --wax-deep: #4d272d;
+  --lining: radial-gradient(120% 95% at 50% 0%, #e7d6d4 0%, #cfb8b6 64%, #bfa5a3 100%);
+  --env-paper: linear-gradient(170deg, #fdf8f6 0%, #f1e3e1 58%, #e6d2d0 100%);
+  --env-flap: linear-gradient(165deg, #fffbfa 0%, #f6e9e7 55%, #e9d6d4 100%);
   --btn-bg: #4a3a3a;
   --btn-ink: #fdf7f5;
   --shadow: 0 30px 66px -38px rgba(70,48,50,.46);
@@ -154,6 +166,10 @@
 
   --wax: #5e1c22;
   --wax-hi: #83333a;
+  --wax-deep: #3a1014;
+  --lining: radial-gradient(120% 95% at 50% 0%, #0b2d25 0%, #04140f 70%, #010908 100%);
+  --env-paper: linear-gradient(170deg, #163f34 0%, #0d2c24 55%, #07201a 100%);
+  --env-flap: linear-gradient(165deg, #1b4a3d 0%, #11352b 55%, #08241d 100%);
   --btn-bg: #c9ad74;
   --btn-ink: #0a241e;
   --shadow: 0 34px 74px -40px rgba(0,0,0,.9);
@@ -223,45 +239,279 @@ body {
   100% { transform: translate3d(var(--sway, 18px), -112vh, 0) scale(1.1); opacity: 0; }
 }
 
-/* ───── 봉인된 초대장 ───── */
+/* ───── 봉인된 초대장: 봉투 덮개와 왁스 씰 ───── */
 .gate {
   position: fixed;
   inset: 0;
   z-index: 100;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: calc(14px + env(safe-area-inset-top)) 18px calc(14px + env(safe-area-inset-bottom));
   overflow: hidden;
   background: var(--velvet);
-  perspective: 1500px;
-  perspective-origin: 50% 50%;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
   transition: opacity .5s ease;
+  --p: 0;
 }
 .gate[hidden] { display: none; }
 
-.door {
+.gate-arch {
   position: absolute;
   inset: 0;
-  background: var(--velvet);
-  transition: transform 1.05s cubic-bezier(.62,.02,.28,1), opacity .7s ease .35s;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  opacity: .85;
+}
+
+/* 봉투: 안쪽 라이닝, 쏙 올라오는 초대장 카드, 앞주머니, 위로 열리는 덮개 */
+.env {
+  position: relative;
+  z-index: 3;
+  width: min(78vw, 322px);
+  aspect-ratio: 5 / 6.4;
+  transform: translateY(calc(var(--p) * 7vh));
   will-change: transform;
 }
-.door.l { clip-path: inset(0 50.01% 0 0); transform-origin: 0% 50%; }
-.door.r { clip-path: inset(0 0 0 50%); transform-origin: 100% 50%; }
-.gate.opening .door.l { transform: rotateY(-104deg); opacity: .1; }
-.gate.opening .door.r { transform: rotateY(104deg); opacity: .1; }
+.env-lining {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 5px;
+  background: var(--lining);
+  box-shadow: 0 36px 70px -38px rgba(0,0,0,.6), inset 0 10px 26px rgba(0,0,0,.22);
+  transform: translateY(var(--slide, 0px));
+  pointer-events: none;
+}
+.env-lining::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  pointer-events: none;
+}
 
-.door-art {
+.env-card {
+  position: absolute;
+  left: 6.5%;
+  right: 6.5%;
+  top: 8%;
+  bottom: 8%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 22px 10px 14px;
+  text-align: center;
+  border-radius: 3px 3px 2px 2px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--line-strong), 0 20px 40px -22px rgba(0,0,0,.45);
+  transform: translateY(calc(var(--p) * -72%)) scale(calc(1 + var(--p) * .04));
+  transition: background .5s ease;
+  pointer-events: none;
+  will-change: transform;
+}
+.env-card::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  pointer-events: none;
+}
+.env-card > * { position: relative; }
+.gate .env-card .crest { width: 84px; height: 20px; margin: 0 auto 12px; }
+.gate .env-card .en { margin: 0; font-size: 9px; letter-spacing: .32em; text-indent: .32em; }
+.gate .env-card h1 { font-size: 24px; margin-top: 8px; }
+.gate .env-card h1 .amp { font-size: 12px; }
+.gate .env-card .names-en { margin-top: 7px; }
+.gate .env-card .rule { margin: 12px auto 10px; }
+.gate .env-card .date { font-size: 12px; }
+.gate .env-card .date-en { margin-top: 4px; font-size: 9.5px; }
+.card-note {
+  margin: 13px 0 0;
+  font-family: var(--display);
+  font-size: 11.5px;
+  line-height: 1.75;
+  letter-spacing: -.01em;
+  color: var(--ink-faint);
+  word-break: keep-all;
+}
+
+.env-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  clip-path: polygon(0 0, 50% 26%, 100% 0, 100% 100%, 0 100%);
+  background: var(--env-paper);
+  border-radius: 0 0 5px 5px;
+  transition: background .5s ease;
+  transform: translateY(var(--slide, 0px));
+  pointer-events: none;
+}
+.env-edge {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
 }
+.env-monogram {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 11%;
+  text-align: center;
+  color: var(--metal-ink);
+  pointer-events: none;
+}
+.env-monogram-names {
+  display: block;
+  font-family: var(--latin);
+  font-size: 12px;
+  letter-spacing: .34em;
+  text-indent: .34em;
+  text-transform: uppercase;
+  opacity: .9;
+}
+.env-monogram-date {
+  display: block;
+  margin-top: 5px;
+  font-family: var(--latin);
+  font-size: 10px;
+  letter-spacing: .3em;
+  text-indent: .3em;
+  opacity: .75;
+}
+
+.env-flap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 58%;
+  z-index: 4;
+  transform-origin: 50% 0%;
+  transform: perspective(1300px) translateY(var(--slide, 0px)) rotateX(calc(var(--p) * -174deg));
+  transform-style: preserve-3d;
+  pointer-events: none;
+  will-change: transform;
+}
+.gate.flap-back .env-flap { z-index: 1; }
+.flap-face {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  pointer-events: none;
+}
+.flap-face.front { background: var(--env-flap); }
+.flap-face.back { background: var(--lining); transform: rotateX(180deg); }
+.flap-edge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.env > .seal {
+  position: absolute;
+  left: 50%;
+  top: 56.5%;
+  width: 100px;
+  height: 100px;
+  margin: 0;
+  z-index: 5;
+  transform: translate(-50%, -46%) scale(calc(1 - var(--p) * .18));
+  opacity: clamp(0, calc(1 - var(--p) * 2.6), 1);
+  pointer-events: auto;
+}
+.env > .seal .seal-face { width: 70px; height: 70px; }
+.gate.flap-back .env > .seal { pointer-events: none; }
+.gate.flap-back .gate-moods,
+.gate.flap-back .gate-hint { opacity: 0; pointer-events: none; }
+
+.gate-hint {
+  position: relative;
+  z-index: 6;
+  margin-top: 6px;
+  text-align: center;
+  transition: opacity .25s ease;
+}
+.swipe {
+  display: block;
+  width: 1px;
+  height: 20px;
+  margin: 0 auto 8px;
+  background: linear-gradient(180deg, transparent, var(--metal));
+  animation: swipeUp 2.1s ease-in-out infinite;
+}
+@keyframes swipeUp {
+  0%, 100% { transform: translateY(4px); opacity: .25; }
+  50% { transform: translateY(-4px); opacity: 1; }
+}
+.gate-hint .seal-hint { margin: 0; }
+
+.gate-moods {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  gap: 2px;
+  padding: 3px 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: 40px;
+  background: rgba(0,0,0,.12);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: opacity .3s ease;
+}
+.gate-moods button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 40px;
+  padding: 0 8px;
+  font-family: var(--body);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 0;
+  border-radius: 30px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.gate-moods button[aria-pressed="true"] {
+  color: var(--metal-ink);
+  background: var(--metal-soft);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.gate-moods .swatch { width: 10px; height: 10px; flex: 0 0 10px; }
+
+.gate.opening .env {
+  transform: translateY(8vh) scale(.96);
+  opacity: 0;
+  transition: transform .95s cubic-bezier(.3,.7,.2,1), opacity .7s ease .18s;
+}
+.gate.opening .gate-hint,
+.gate.opening .gate-moods { opacity: 0; transition: opacity .3s ease; }
 
 .glow {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 5;
   opacity: 0;
   background: radial-gradient(60% 42% at 50% 52%, rgba(255,248,226,.95) 0%, rgba(255,242,208,.4) 34%, rgba(255,240,200,0) 68%);
   transition: opacity 1s ease .18s;
@@ -269,39 +519,6 @@ body {
 }
 .gate.opening .glow { opacity: 1; }
 
-.seal-stage {
-  position: relative;
-  z-index: 3;
-  width: min(82vw, 312px);
-  padding: 34px 24px 22px;
-  text-align: center;
-  border-radius: 50% 50% 4px 4px / 15% 15% 4px 4px;
-  background: var(--card);
-  box-shadow: 0 0 0 1px var(--line-strong), var(--shadow-card);
-  transition: transform .6s ease, opacity .45s ease, background .5s ease;
-}
-.seal-stage::before {
-  content: "";
-  position: absolute;
-  inset: 7px;
-  border: 1px solid var(--line);
-  border-radius: inherit;
-  pointer-events: none;
-}
-.seal-stage > * { position: relative; }
-.gate.opening .seal-stage {
-  transform: scale(1.06) translateY(-6px);
-  opacity: 0;
-  transition: transform 1s cubic-bezier(.2,.7,.3,1), opacity .7s ease .1s;
-}
-
-.swag-top {
-  display: block;
-  width: 118px;
-  height: 18px;
-  margin: -14px auto 14px;
-  color: var(--metal);
-}
 .crest {
   display: block;
   width: 104px;
@@ -309,7 +526,6 @@ body {
   margin: 0 auto 20px;
   color: var(--metal);
 }
-.seal-stage .en { margin: 0; font-size: 10px; letter-spacing: .34em; text-indent: .34em; }
 
 .gate h1 {
   margin: 12px 0 0;
@@ -420,7 +636,7 @@ input:focus-visible {
   letter-spacing: .04em;
   color: #f4e2d0;
   text-shadow: 0 1px 0 rgba(0,0,0,.3);
-  background: radial-gradient(96% 96% at 34% 30%, #a63d50 0%, var(--wax) 52%, #591321 100%);
+  background: radial-gradient(96% 96% at 34% 30%, var(--wax-hi) 0%, var(--wax) 52%, var(--wax-deep) 100%);
   box-shadow:
     inset 0 0 0 1px rgba(255,228,206,.22),
     inset 0 -5px 10px rgba(0,0,0,.32),
@@ -688,6 +904,19 @@ input:focus-visible {
   margin-left: 5px;
 }
 .play[hidden] { display: none; }
+.play::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,246,224,.55);
+  animation: playPulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes playPulse {
+  0% { transform: scale(1); opacity: .8; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
 
 .film-cap {
   margin: 14px 0 0;
@@ -1112,6 +1341,190 @@ input:focus-visible {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* 청첩장 안내: QR 실시간 반영과 한 장 이미지 초대장 */
+.guide { margin-top: 26px; text-align: left; }
+.qr-note {
+  display: flex;
+  gap: 13px;
+  padding: 18px 15px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  box-shadow: 0 16px 34px -28px rgba(50,34,12,.6);
+}
+.qr-note .qr-ico {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  color: var(--metal-deep);
+}
+.qr-note b {
+  display: block;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.55;
+  letter-spacing: -.01em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.qr-note p {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+.qr-flow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin: 13px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: qr;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--metal-ink);
+}
+.qr-flow li {
+  counter-increment: qr;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 3px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  word-break: keep-all;
+}
+.qr-flow li::before {
+  content: counter(qr);
+  flex: 0 0 auto;
+  font-family: var(--latin);
+  font-size: 11.5px;
+  line-height: 1;
+  opacity: .8;
+}
+
+.icard-block { margin-top: 44px; text-align: center; }
+.icard-block h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+.icard-block .lead {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--ink-faint);
+  word-break: keep-all;
+}
+.icard-tabs {
+  display: inline-flex;
+  margin: 18px auto 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.icard-tabs button {
+  min-height: 44px;
+  padding: 0 18px;
+  font-family: var(--display);
+  font-size: 13px;
+  letter-spacing: .08em;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .25s ease, background .25s ease;
+}
+.icard-tabs button + button { border-left: 1px solid var(--line-strong); }
+.icard-tabs button[aria-selected="true"] { color: var(--btn-ink); background: var(--btn-bg); }
+.icard-frame {
+  margin: 18px auto 0;
+  width: min(100%, 290px);
+  padding: 7px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  box-shadow: var(--shadow-card);
+}
+.icard-frame img { display: block; width: 100%; height: auto; border-radius: 2px; }
+.icard-actions { display: flex; justify-content: center; margin: 16px auto 0; }
+.icard-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 22px;
+  font-family: var(--body);
+  font-size: 13px;
+  letter-spacing: .04em;
+  color: var(--btn-ink);
+  background: var(--btn-bg);
+  border-radius: 2px;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.icard-save:active { opacity: .85; }
+.icard-block .hint { margin-top: 10px; }
+
+/* 이 청첩장에 대하여 */
+.made-card {
+  margin: 24px 0 0;
+  padding: 22px 17px;
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.made-card p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.95;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+.made-card p + p { margin-top: 12px; }
+.made-card .made-lead {
+  font-family: var(--display);
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+.made-list {
+  margin: 15px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.made-list li {
+  position: relative;
+  padding: 11px 0 11px 15px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--line);
+  word-break: keep-all;
+}
+.made-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 20px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--metal);
+}
+.made-list b { font-weight: 600; color: var(--ink); }
+
 /* 라이트박스 */
 .lightbox {
   position: fixed;
@@ -1168,8 +1581,8 @@ body.revealed .hero { opacity: 1; transform: none; }
   .story h3, .chapter h2 { font-size: 25px; }
   .hero h2 { font-size: 27px; }
   .story-text { font-size: 15.5px; }
-  .gate h1 { font-size: 34px; }
-  .seal-stage { width: min(60vw, 340px); }
+  .gate .env-card h1 { font-size: 28px; }
+  .env { width: min(60vw, 340px); }
   .grid { gap: 9px; }
 }
 
@@ -1291,28 +1704,84 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
       <path d="M373 340c3.4 4.6 3.4 10 0 15-3.4-5-3.4-10.4 0-15z"/>
     </g>
   </symbol>
+
+  <!-- 실시간 QR 아이콘 -->
+  <symbol id="qrGlyph" viewBox="0 0 48 48">
+    <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+      <rect x="4" y="4" width="13" height="13" rx="1.5"/>
+      <rect x="31" y="4" width="13" height="13" rx="1.5"/>
+      <rect x="4" y="31" width="13" height="13" rx="1.5"/>
+    </g>
+    <g fill="currentColor">
+      <rect x="8.5" y="8.5" width="4" height="4"/>
+      <rect x="35.5" y="8.5" width="4" height="4"/>
+      <rect x="8.5" y="35.5" width="4" height="4"/>
+      <rect x="22" y="5" width="4" height="4"/>
+      <rect x="22" y="12" width="4" height="4"/>
+      <rect x="22" y="20" width="4" height="4"/>
+      <rect x="29" y="21" width="4" height="4"/>
+      <rect x="36" y="21" width="4" height="4"/>
+      <rect x="5" y="22" width="4" height="4"/>
+      <rect x="12" y="23" width="4" height="4"/>
+      <rect x="21" y="28" width="4" height="4"/>
+      <rect x="28" y="29" width="4" height="4"/>
+      <rect x="35" y="29" width="4" height="4"/>
+      <rect x="42" y="30" width="3" height="4"/>
+      <rect x="22" y="36" width="4" height="4"/>
+      <rect x="29" y="37" width="4" height="4"/>
+      <rect x="36" y="37" width="4" height="4"/>
+      <rect x="22" y="42" width="4" height="4"/>
+      <rect x="30" y="43" width="4" height="4"/>
+      <rect x="41" y="42" width="4" height="4"/>
+    </g>
+  </symbol>
 </svg>
 
 <div class="motes" id="motes" aria-hidden="true"></div>
 <div class="dust" id="dust" aria-hidden="true"></div>
 
-<!-- 봉인된 초대장 -->
+<!-- 봉인된 초대장: 봉투 + 왁스 씰 -->
 <div class="gate" id="gate">
+  <svg class="gate-arch" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#gateArch"/></svg>
   <div class="glow" aria-hidden="true"></div>
-  <div class="door l" aria-hidden="true">
-    <svg class="door-art" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice"><use href="#gateArch"/></svg>
-  </div>
-  <div class="door r" aria-hidden="true">
-    <svg class="door-art" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice"><use href="#gateArch"/></svg>
-  </div>
 
-  <div class="seal-stage">
-    <svg class="crest" viewBox="0 0 120 28" aria-hidden="true"><use href="#crest"/></svg>
-    <p class="en">Our Story</p>
-    <h1><span class="name">박드리</span><span class="amp" aria-hidden="true">♥</span><span class="name">이윤균</span></h1>
-    <p class="names-en">Park Dora &amp; Yunkyun Lee</p>
-    <span class="rule" aria-hidden="true"></span>
-    <p class="date">2027년 5월 22일 토요일 낮 12시<span class="date-en">2027. 05. 22</span></p>
+  <div class="env" id="env">
+    <div class="env-lining" aria-hidden="true"></div>
+
+    <div class="env-card">
+      <svg class="crest" viewBox="0 0 120 28" aria-hidden="true"><use href="#crest"/></svg>
+      <p class="en">Our Story</p>
+      <h1><span class="name">박드리</span><span class="amp" aria-hidden="true">♥</span><span class="name">이윤균</span></h1>
+      <p class="names-en">Park Dora &amp; Yunkyun Lee</p>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="date">2027년 5월 22일 토요일 낮 12시<span class="date-en">2027. 05. 22</span></p>
+      <p class="card-note">첫 만남부터 프로포즈까지<br>다섯 장면과 53초 영상으로 초대합니다</p>
+    </div>
+
+    <div class="env-pocket">
+      <svg class="env-edge" viewBox="0 0 300 384" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M2 2 L150 102 L298 2" fill="none" stroke="url(#gMetal)" stroke-width="1.3"/>
+        <path d="M2 384 L62 320 M298 384 L238 320" fill="none" stroke="var(--line)" stroke-width=".8"/>
+      </svg>
+      <div class="env-monogram" aria-hidden="true">
+        <span class="env-monogram-names">Dora &amp; Yunkyun</span>
+        <span class="env-monogram-date">2027. 05. 22</span>
+      </div>
+    </div>
+
+    <div class="env-flap" id="envFlap">
+      <div class="flap-face front">
+        <svg class="flap-edge" viewBox="0 0 300 223" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M2 2 L150 219 L298 2" fill="none" stroke="url(#gMetal)" stroke-width="1.3"/>
+        </svg>
+      </div>
+      <div class="flap-face back">
+        <svg class="flap-edge" viewBox="0 0 300 223" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M2 2 L150 219 L298 2" fill="none" stroke="url(#gMetal)" stroke-width="1"/>
+        </svg>
+      </div>
+    </div>
+
     <button class="seal" id="sealBtn" type="button" aria-label="봉인을 눌러 초대장 열기">
       <svg class="seal-beads" viewBox="0 0 120 120" aria-hidden="true">
         <circle cx="60" cy="60" r="53" fill="none" stroke="url(#gMetal)" stroke-width=".7"/>
@@ -1333,7 +1802,18 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
       </svg>
       <span class="seal-face"><span>D</span><span class="amp-sm">♥</span><span>Y</span></span>
     </button>
-    <p class="seal-hint">봉인을 눌러 초대장을 여세요</p>
+  </div>
+
+  <div class="gate-hint" id="gateHint">
+    <span class="swipe" aria-hidden="true"></span>
+    <p class="seal-hint" id="sealHint">밀어 올리거나 봉인을 눌러 초대장을 여세요</p>
+  </div>
+
+  <div class="gate-moods" role="group" aria-label="초대장 색감">
+    <button type="button" data-mood="champagne" aria-pressed="true" aria-label="샴페인 펄 앤 골드"><i class="swatch c1" aria-hidden="true"></i>샴페인</button>
+    <button type="button" data-mood="navy" aria-pressed="false" aria-label="미드나잇 로얄 네이비"><i class="swatch c2" aria-hidden="true"></i>미드나잇</button>
+    <button type="button" data-mood="rose" aria-pressed="false" aria-label="더스티 로즈 앤 실버"><i class="swatch c3" aria-hidden="true"></i>더스티 로즈</button>
+    <button type="button" data-mood="emerald" aria-pressed="false" aria-label="에메랄드 포레스트"><i class="swatch c4" aria-hidden="true"></i>에메랄드</button>
   </div>
 </div>
 
@@ -1620,6 +2100,65 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
     <p class="hint">샘플 방명록이라 이 청첩장을 여는 사람에게 함께 보입니다.</p>
   </section>
 
+  <section class="chapter" id="guide">
+    <p class="ch-num">아홉째 장</p>
+    <h2>청첩장 안내</h2>
+    <svg class="sprig" viewBox="0 0 120 24" aria-hidden="true"><use href="#sprig"/></svg>
+
+    <div class="guide">
+      <div class="qr-note">
+        <svg class="qr-ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#qrGlyph"/></svg>
+        <div>
+          <b>종이 청첩장 QR, 먼저 인쇄하셔도 됩니다</b>
+          <p>종이 청첩장에 들어가는 QR은 이 모바일 청첩장으로 연결됩니다. 스튜디오 보정본이 늦게 나와도 QR을 먼저 인쇄해 두세요. 사진이 나온 뒤 이 페이지의 화보만 새 사진으로 바꿔 끼우면, 이미 인쇄한 QR을 그대로 눌러 최신 화보를 보실 수 있습니다.</p>
+          <ul class="qr-flow">
+            <li>QR 먼저 인쇄</li>
+            <li>보정본 도착</li>
+            <li>화보만 교체</li>
+            <li>같은 QR로 최신 화보</li>
+          </ul>
+          <p>본식 사진과 영상도 식이 끝난 뒤 같은 자리에 이어 붙입니다. 주소는 바뀌지 않습니다.</p>
+        </div>
+      </div>
+
+      <div class="icard-block">
+        <h3>한 장 이미지 초대장</h3>
+        <p class="lead">어르신들께 문자로 보내거나 회사 단톡방에 띄우기 좋은<br>한 장짜리 이미지를 두 가지로 만들어 드립니다.</p>
+
+        <div class="icard-tabs" role="tablist" aria-label="한 장 이미지 초대장 종류">
+          <button type="button" role="tab" data-icard="parents" aria-selected="true">혼주용</button>
+          <button type="button" role="tab" data-icard="work" aria-selected="false">직장 단톡방용</button>
+        </div>
+
+        <div class="icard-frame">
+          <img id="icardImg" alt="혼주용 한 장 이미지 초대장 미리보기" width="1080" height="1350">
+        </div>
+        <div class="icard-actions">
+          <a class="icard-save" id="icardSave" download="entto-invitation-parents.png" role="button">이미지로 저장하기</a>
+        </div>
+        <p class="hint">버튼을 누르면 이미지로 저장하거나 공유할 수 있습니다. 저장이 안 되면 카드를 길게 눌러 저장해 주세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="made">
+    <p class="ch-num">열째 장</p>
+    <h2>이 청첩장에 대하여</h2>
+    <svg class="sprig" viewBox="0 0 120 24" aria-hidden="true"><use href="#sprig"/></svg>
+
+    <div class="made-card">
+      <p class="made-lead">누구나 받는 꽃 정원 템플릿이 아닙니다.</p>
+      <p>첫 만남이 친구 소개였고, 데이트 코스가 찜질방과 배낚시였고, 프로포즈가 손뜨개 목도리와 가죽 키링이었다는 사연을 다섯 장 그림과 53초 오프닝 영상으로 새로 그렸습니다. 화면에 나오는 컷은 모두 두 사람의 실제 사연에서 나왔고, 여섯째 장 화보는 실제 스튜디오 사진입니다.</p>
+      <ul class="made-list">
+        <li><b>사연을 먼저 읽습니다.</b> 사진과 짧은 메모만 받아 두 사람만의 장면부터 정합니다.</li>
+        <li><b>장면마다 새로 그립니다.</b> 돌려쓰는 일러스트가 아니라 이 커플만을 위해 그린 그림 다섯 장을 넣습니다.</li>
+        <li><b>53초 오프닝을 엮습니다.</b> 첫 만남부터 프로포즈까지, 두 사람 이야기로만 영상을 만듭니다.</li>
+        <li><b>한 세트로 챙깁니다.</b> 모바일 청첩장, 53초 오프닝 영상, 종이 청첩장과 QR, 한 장 이미지 초대장까지 함께 받으실 수 있습니다.</li>
+      </ul>
+      <p>사진과 짧은 메모만 주시면, 다른 누구의 것도 아닌 두 사람의 장면으로 같은 방식으로 빚습니다.</p>
+    </div>
+  </section>
+
   <footer class="brand">
     <span class="badge">
       <svg viewBox="0 0 120 24" aria-hidden="true"><use href="#sprig"/></svg>
@@ -1659,7 +2198,7 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* 색감 전환 */
-  var moodButtons = [].slice.call(document.querySelectorAll('.mood button'));
+  var moodButtons = [].slice.call(document.querySelectorAll('[data-mood]'));
 
   function setMood(name) {
     root.setAttribute('data-theme', name);
@@ -1667,6 +2206,7 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
       b.setAttribute('aria-pressed', String(b.getAttribute('data-mood') === name));
     });
     try { sessionStorage.setItem('mood', name); } catch (e) {}
+    if (typeof renderInviteCard === 'function') { renderInviteCard(); }
   }
 
   moodButtons.forEach(function (b) {
@@ -1732,11 +2272,23 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
     });
   }
 
-  /* 봉인 열기 */
+  /* 봉투 열기: 스크롤, 터치 드래그, 탭, 키보드 */
   var gate = document.getElementById('gate');
+  var env = document.getElementById('env');
   var sealBtn = document.getElementById('sealBtn');
+  var gateHint = document.getElementById('gateHint');
   var dust = document.getElementById('dust');
   var opened = false;
+  var progress = 0;
+  var animating = false;
+  var rafId = null;
+  var dragging = false;
+  var dragMoved = false;
+  var dragStartY = 0;
+  var dragBase = 0;
+  var lastDragAt = 0;
+  var gateBgmStarted = false;
+  var THRESHOLD = 0.62;
 
   function burst() {
     var r = sealBtn.getBoundingClientRect();
@@ -1758,38 +2310,161 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
     setTimeout(function () { dust.textContent = ''; }, 2400);
   }
 
-  function openGate() {
-    if (opened) return;
-    opened = true;
+  function applyP(p) {
+    progress = Math.max(0, Math.min(1, p));
+    gate.style.setProperty('--p', progress.toFixed(4));
+    var s = Math.max(0, Math.min(1, (progress - 0.4) / 0.6));
+    s = s * s * (3 - 2 * s);
+    var h = env ? env.offsetHeight : 389;
+    gate.style.setProperty('--slide', (s * h * 0.36).toFixed(1) + 'px');
+    gate.classList.toggle('flap-back', progress > 0.5);
+    if (gateHint) { gateHint.style.opacity = String(Math.max(0, 1 - progress * 5)); }
+  }
+
+  function startGateBgm() {
+    if (gateBgmStarted) { return; }
+    gateBgmStarted = true;
     bgmUnlocked = true;
     playBgm();
-    if (!reduce) burst();
+  }
+
+  function touchProgress(next) {
+    applyP(next);
+    if (progress > 0.015) { startGateBgm(); }
+  }
+
+  function animateP(to, dur, done) {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    var from = progress;
+    var t0 = null;
+    animating = true;
+    function step(ts) {
+      if (t0 === null) { t0 = ts; }
+      var k = Math.min(1, (ts - t0) / dur);
+      var e = 1 - Math.pow(1 - k, 3);
+      applyP(from + (to - from) * e);
+      if (k < 1) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        rafId = null;
+        animating = false;
+        if (done) { done(); }
+      }
+    }
+    rafId = requestAnimationFrame(step);
+  }
+
+  function jumpToTop() {
+    try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }
+    catch (e) { window.scrollTo(0, 0); }
+    if (window.scrollY > 0) {
+      var prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      window.scrollTo(0, 0);
+      root.style.scrollBehavior = prev;
+    }
+  }
+
+  function finishOpen() {
     gate.classList.add('opening');
+    if (!reduce) { burst(); }
     setTimeout(function () {
       gate.hidden = true;
       gate.classList.remove('opening');
       root.classList.remove('gate-open');
       document.body.classList.add('revealed');
-    }, reduce ? 240 : 1300);
+      jumpToTop();
+    }, reduce ? 240 : 1350);
   }
 
-  sealBtn.addEventListener('click', function (e) { e.stopPropagation(); openGate(); });
-  gate.addEventListener('click', openGate);
+  function autoOpen() {
+    if (opened || animating) { return; }
+    opened = true;
+    startGateBgm();
+    if (reduce) { applyP(1); finishOpen(); return; }
+    animateP(1, 850, finishOpen);
+  }
+
+  sealBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    autoOpen();
+  });
+
+  gate.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('.gate-moods')) { return; }
+    if (Date.now() - lastDragAt < 350) { return; }
+    autoOpen();
+  });
+
+  gate.addEventListener('pointerdown', function (e) {
+    if (opened || animating) { return; }
+    if (e.target.closest && e.target.closest('.gate-moods')) { return; }
+    if (e.pointerType === 'mouse' && e.button !== 0) { return; }
+    dragging = true;
+    dragMoved = false;
+    dragStartY = e.clientY;
+    dragBase = progress;
+  });
+
+  window.addEventListener('pointermove', function (e) {
+    if (!dragging || opened) { return; }
+    var dy = e.clientY - dragStartY;
+    if (!dragMoved && Math.abs(dy) < 6) { return; }
+    dragMoved = true;
+    lastDragAt = Date.now();
+    var dist = Math.max(220, window.innerHeight * 0.42);
+    touchProgress(dragBase - dy / dist);
+  });
+
+  function endDrag() {
+    if (!dragging) { return; }
+    dragging = false;
+    if (!dragMoved) { return; }
+    dragMoved = false;
+    lastDragAt = Date.now();
+    if (progress >= THRESHOLD) {
+      autoOpen();
+    } else if (progress < 0.08) {
+      animateP(0, 300);
+    }
+  }
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+
+  gate.addEventListener('wheel', function (e) {
+    if (opened) { return; }
+    e.preventDefault();
+    if (animating) { return; }
+    var d = e.deltaY;
+    if (Math.abs(d) > 140) { d = d > 0 ? 140 : -140; }
+    touchProgress(progress + d / 400);
+    if (progress >= THRESHOLD) { autoOpen(); }
+  }, { passive: false });
+
   gate.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' || e.key === ' ') openGate();
+    if (opened) { return; }
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      autoOpen();
+    }
   });
 
   var replay = document.getElementById('replay');
   if (replay) {
     replay.addEventListener('click', function () {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      animating = false;
       opened = false;
+      dragging = false;
+      gateBgmStarted = false;
+      applyP(0);
       gate.hidden = false;
       gate.classList.remove('opening');
       root.classList.add('gate-open');
       document.body.classList.remove('revealed');
-      window.scrollTo(0, 0);
+      jumpToTop();
       pauseBgm();
-      sealBtn.focus();
+      try { sealBtn.focus(); } catch (e) {}
     });
   }
 
@@ -2045,6 +2720,235 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
   });
 
   renderEntries();
+
+  /* 한 장 이미지 초대장: 캔버스로 그려 미리보기와 저장용 이미지를 만든다 */
+  var icardImg = document.getElementById('icardImg');
+  var icardSave = document.getElementById('icardSave');
+  var icardTabs = [].slice.call(document.querySelectorAll('.icard-tabs button'));
+  var icardCanvas = document.createElement('canvas');
+  icardCanvas.width = 1080;
+  icardCanvas.height = 1350;
+  var icardKind = 'parents';
+
+  var CARD_PALETTES = {
+    champagne: { bg1: '#fbf3e4', bg2: '#dcc29c', paper: '#fffbf3', ink: '#30251a', soft: '#6b5a46', faint: '#8d7c66', metal: '#cfa96a', deep: '#8a6a34', line: 'rgba(122,94,44,.34)', wax: '#8a2739' },
+    navy: { bg1: '#22305a', bg2: '#070b18', paper: '#141f40', ink: '#f4eee0', soft: '#b7b09e', faint: '#948d7c', metal: '#d9b878', deep: '#a2813f', line: 'rgba(226,198,140,.36)', wax: '#6d1a2a' },
+    rose: { bg1: '#fbf4f2', bg2: '#cdb6b4', paper: '#fffbfa', ink: '#392b2b', soft: '#6e5c5c', faint: '#8d7a7a', metal: '#b6b9ba', deep: '#7c8083', line: 'rgba(112,92,92,.36)', wax: '#7a444c' },
+    emerald: { bg1: '#184438', bg2: '#051612', paper: '#0e2c25', ink: '#f1eee2', soft: '#aab8a9', faint: '#8a9a8b', metal: '#c9ad74', deep: '#93783f', line: 'rgba(198,172,116,.36)', wax: '#5e1c22' }
+  };
+
+  var CARD_SERIF = '"Gowun Batang", "Hahmlet", "Noto Serif KR", "AppleMyungjo", "Batang", "바탕", serif';
+  var CARD_LATIN = '"Cormorant Garamond", "Bodoni Moda", "Hahmlet", "Georgia", "Times New Roman", serif';
+  var CARD_SANS = '"Pretendard Variable", "Pretendard", "Hahmlet", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+
+  function cardSpaced(ctx, text, cx, y, gap) {
+    var widths = [];
+    var total = 0;
+    var i;
+    for (i = 0; i < text.length; i++) {
+      var w = ctx.measureText(text[i]).width;
+      widths.push(w);
+      total += w + (i < text.length - 1 ? gap : 0);
+    }
+    var x = cx - total / 2;
+    ctx.textAlign = 'left';
+    for (i = 0; i < text.length; i++) {
+      ctx.fillText(text[i], x, y);
+      x += widths[i] + gap;
+    }
+  }
+
+  function cardDiamond(ctx, x, y, r, fill, stroke) {
+    ctx.beginPath();
+    ctx.moveTo(x, y - r);
+    ctx.lineTo(x + r * 0.72, y);
+    ctx.lineTo(x, y + r);
+    ctx.lineTo(x - r * 0.72, y);
+    ctx.closePath();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.stroke(); }
+  }
+
+  function cardHeart(ctx, cx, cy, s, color) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(s, s);
+    ctx.beginPath();
+    ctx.moveTo(0, 0.34);
+    ctx.bezierCurveTo(-0.64, -0.1, -0.38, -0.64, 0, -0.26);
+    ctx.bezierCurveTo(0.38, -0.64, 0.64, -0.1, 0, 0.34);
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function cardCrest(ctx, cx, y, pal) {
+    ctx.save();
+    ctx.strokeStyle = pal.metal;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(cx - 160, y); ctx.lineTo(cx - 32, y);
+    ctx.moveTo(cx + 32, y); ctx.lineTo(cx + 160, y);
+    ctx.stroke();
+    cardDiamond(ctx, cx, y, 18, null, pal.metal);
+    cardDiamond(ctx, cx, y, 8, pal.metal, null);
+    ctx.fillStyle = pal.metal;
+    ctx.beginPath();
+    ctx.arc(cx - 25, y, 3.5, 0, Math.PI * 2);
+    ctx.arc(cx + 25, y, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawInviteCard(kind) {
+    var ctx = icardCanvas.getContext('2d');
+    var pal = CARD_PALETTES[root.getAttribute('data-theme')] || CARD_PALETTES.champagne;
+    var W = 1080, H = 1350, cx = W / 2;
+
+    var bg = ctx.createLinearGradient(0, 0, W * 0.35, H);
+    bg.addColorStop(0, pal.bg1);
+    bg.addColorStop(1, pal.bg2);
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    var glow = ctx.createRadialGradient(cx, H * 0.08, 20, cx, H * 0.08, H * 0.72);
+    glow.addColorStop(0, 'rgba(255,252,240,.22)');
+    glow.addColorStop(1, 'rgba(255,252,240,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    var m = 52;
+    ctx.fillStyle = pal.paper;
+    ctx.fillRect(m, m, W - m * 2, H - m * 2);
+    ctx.strokeStyle = pal.metal;
+    ctx.lineWidth = 3;
+    ctx.strokeRect(m, m, W - m * 2, H - m * 2);
+    ctx.strokeStyle = pal.line;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(m + 18, m + 18, W - (m + 18) * 2, H - (m + 18) * 2);
+
+    [[m + 18, m + 18], [W - m - 18, m + 18], [m + 18, H - m - 18], [W - m - 18, H - m - 18]].forEach(function (p) {
+      cardDiamond(ctx, p[0], p[1], 13, pal.paper, pal.metal);
+      cardDiamond(ctx, p[0], p[1], 5, pal.metal, null);
+    });
+
+    ctx.textBaseline = 'alphabetic';
+    cardCrest(ctx, cx, 150, pal);
+
+    ctx.fillStyle = pal.deep;
+    ctx.font = '600 24px ' + CARD_LATIN;
+    cardSpaced(ctx, 'WEDDING INVITATION', cx, 212, 9);
+
+    if (kind === 'parents') {
+      ctx.fillStyle = pal.soft;
+      ctx.font = '400 30px ' + CARD_SERIF;
+      ctx.textAlign = 'center';
+      ctx.fillText('박○○, 김○○의 딸', cx, 318);
+      ctx.fillText('이○○, 정○○의 아들', cx, 362);
+    }
+
+    var nameY = kind === 'parents' ? 510 : 470;
+    ctx.fillStyle = pal.ink;
+    ctx.font = '700 92px ' + CARD_SERIF;
+    var bride = '박드리', groom = '이윤균';
+    var wB = ctx.measureText(bride).width;
+    var wG = ctx.measureText(groom).width;
+    var gapHeart = 104;
+    var startX = cx - (wB + gapHeart + wG) / 2;
+    ctx.textAlign = 'left';
+    ctx.fillText(bride, startX, nameY);
+    ctx.fillText(groom, startX + wB + gapHeart, nameY);
+    cardHeart(ctx, cx, nameY - 34, 44, pal.wax);
+
+    ctx.fillStyle = pal.deep;
+    ctx.font = '500 24px ' + CARD_LATIN;
+    cardSpaced(ctx, 'PARK DORA & YUNKYUN LEE', cx, nameY + 52, 5);
+
+    ctx.save();
+    ctx.strokeStyle = pal.metal;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx - 96, nameY + 104);
+    ctx.lineTo(cx + 96, nameY + 104);
+    ctx.stroke();
+    cardDiamond(ctx, cx, nameY + 104, 11, pal.paper, pal.metal);
+    ctx.restore();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = pal.ink;
+    ctx.font = '400 40px ' + CARD_SERIF;
+    ctx.fillText(kind === 'parents' ? '저희 두 사람이 결혼합니다.' : '같이 와서 축하해 주시면 좋겠습니다.', cx, nameY + 190);
+    ctx.fillStyle = pal.soft;
+    ctx.font = '400 32px ' + CARD_SERIF;
+    ctx.fillText(kind === 'parents' ? '오셔서 자리를 빛내 주시면 감사하겠습니다.' : '편하게 오세요.', cx, nameY + 244);
+
+    var dateY = kind === 'parents' ? 900 : 872;
+    ctx.fillStyle = pal.ink;
+    ctx.font = '500 76px ' + CARD_LATIN;
+    ctx.fillText('2027. 05. 22', cx, dateY);
+    ctx.fillStyle = pal.deep;
+    ctx.font = '400 34px ' + CARD_SERIF;
+    ctx.fillText('토요일 낮 12시', cx, dateY + 58);
+
+    var venueY = dateY + 178;
+    ctx.fillStyle = pal.ink;
+    ctx.font = '400 38px ' + CARD_SERIF;
+    ctx.fillText('○○○웨딩홀 3층 그랜드홀', cx, venueY);
+    ctx.fillStyle = pal.faint;
+    ctx.font = '400 28px ' + CARD_SANS;
+    ctx.fillText('서울 강남구 ○○○로 00', cx, venueY + 48);
+
+    ctx.fillStyle = pal.faint;
+    ctx.font = '400 26px ' + CARD_SANS;
+    ctx.fillText(kind === 'parents' ? '모바일 청첩장은 종이 청첩장의 QR로 여실 수 있습니다.' : '자세한 약도와 모바일 청첩장은 따로 보내 드립니다.', cx, venueY + 126);
+
+    ctx.fillStyle = pal.deep;
+    ctx.font = '600 20px ' + CARD_LATIN;
+    cardSpaced(ctx, 'ENTTO ATELIER', cx, 1260, 7);
+
+    return icardCanvas;
+  }
+
+  function renderInviteCard() {
+    if (!icardImg) { return; }
+    try {
+      var c = drawInviteCard(icardKind);
+      var url = c.toDataURL('image/png');
+      icardImg.src = url;
+      icardImg.alt = (icardKind === 'parents' ? '혼주용' : '직장 단톡방용') + ' 한 장 이미지 초대장 미리보기';
+      if (icardSave) {
+        icardSave.setAttribute('href', url);
+        icardSave.setAttribute('download', 'entto-invitation-' + icardKind + '.png');
+      }
+    } catch (e) {}
+  }
+
+  icardTabs.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      icardKind = btn.getAttribute('data-icard') === 'work' ? 'work' : 'parents';
+      icardTabs.forEach(function (b) {
+        b.setAttribute('aria-selected', String(b === btn));
+      });
+      renderInviteCard();
+    });
+  });
+
+  if (icardSave) {
+    icardSave.addEventListener('click', function (e) {
+      var href = icardSave.getAttribute('href') || '';
+      if (href.indexOf('data:image/') !== 0) {
+        e.preventDefault();
+        renderInviteCard();
+      }
+    });
+  }
+
+  renderInviteCard();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { renderInviteCard(); });
+    setTimeout(renderInviteCard, 1200);
+  }
 
   /* 스크롤하며 한 장씩 나타나기 */
   if ('IntersectionObserver' in window && !reduce) {
