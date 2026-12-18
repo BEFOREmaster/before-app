@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-wide data-theme="champagne" class="gate-open">
+<html lang="ko" data-wide data-theme="ivory" class="gate-open">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,179 +7,149 @@
 <title>박드리 ♥ 이윤균 스토리 청첩장</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Hahmlet:wght@300;400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script>
   (function () {
     document.documentElement.classList.add('js');
     var t = null;
     try { t = sessionStorage.getItem('mood'); } catch (e) {}
-    if (t !== 'champagne' && t !== 'navy' && t !== 'rose' && t !== 'emerald') {
-      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'navy' : 'champagne';
+    if (t !== 'ivory' && t !== 'noir' && t !== 'blush' && t !== 'sage') {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'noir' : 'ivory';
     }
     document.documentElement.setAttribute('data-theme', t);
   })();
 </script>
 <style>
-/* 이 청첩장이 화면 밖에 있다면 세 가지 중 하나였을 것이다.
-   1) 성수동 예식장 입구에 놓인 두꺼운 초대장. 손톱으로 눌러 뜯는 봉랍 하나.
-   2) 호텔 연회장의 샹들리에. 크리스털이 수백 개 매달린 촛불.
-   3) 오래된 왕실 도서관의 책등. 금박 글씨가 손때에 닳은 가죽 표지.
-   고른 것: 1번, 봉랍으로 봉인된 왕실 초대장을 펼치는 순간.
-   종이 한 장에 인쇄한 초대장처럼, 아치형 금선 하나와 진주 한 줄만 두고 나머지는 비운다.
-   바탕은 실크 아이보리, 글자는 먹갈색, 금은 얇게. 색감 탭을 누르면 같은 초대장이
-   네이비 벨벳, 더스티 로즈 실크, 에메랄드 벨벳으로 다시 인쇄된다. */
+/* ─────────────────────────────────────────────────────────────
+   은또 아틀리에 스토리 청첩장, 2026 매거진 에디토리얼 리디자인
+
+   이 청첩장이 화면 밖에 있다면 세 장면 중 하나였을 것이다.
+   1) 햇살 드는 스튜디오에 놓인 두꺼운 리넨 봉투와 입체 봉랍.
+   2) 여백을 크게 두고 인물 화보를 크게 찍은 패션 매거진 커버.
+   3) 빛망울과 공기감이 살아 있는 입체 수채화 다섯 컷.
+   고른 방향: 리넨 화이트와 먹빛 타이포, 그리고 실제 웨딩화보가 주인공인 에디토리얼.
+   봉투는 실사 리넨 텍스처와 입체 봉랍 이미지로 만들고, 초대장 카드는 흰 종이에
+   실제 웨딩화보와 필기체 You're Invited만 얹는다. 금박 테두리와 아치 장식은 걷어냈다.
+   색감 탭은 아이보리, 느와르, 블러시, 세이지 네 가지 매거진 무드로 바뀐다.
+   ───────────────────────────────────────────────────────────── */
+
+@font-face {
+  font-family: "Great Vibes";
+  src: url("fonts/greatvibes-latin.woff") format("woff"),
+       url("fonts/greatvibes-latin.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 *, *::before, *::after { box-sizing: border-box; }
 
 :root {
-  --ground: #f4ebe0;
-  --page-bg:
-    radial-gradient(130% 62% at 50% -6%, #fffaf1 0%, rgba(255,250,241,0) 64%),
-    radial-gradient(80% 46% at 100% 100%, #e8d6be 0%, rgba(232,214,190,0) 62%);
-  --velvet:
-    radial-gradient(120% 86% at 50% 0%, #fbf2e2 0%, #f0dfc4 38%, #ddc2a0 74%, #cbaa83 100%);
-  --card: linear-gradient(168deg, #fffdf9 0%, #f8efe2 54%, #fcf7ee 100%);
-  --card-edge: rgba(255,255,255,.85);
+  /* ivory (기본): 따뜻한 리넨 화이트 + 먹빛 잉크 + 봉랍 레드 포인트 */
+  --ground: #f3efe7;
+  --page-glow: radial-gradient(120% 55% at 50% -10%, #fdfbf6 0%, rgba(253,251,246,0) 62%);
+  --ink: #17140f;
+  --ink-soft: #57504a;
+  --ink-faint: #8c8578;
+  --line: rgba(23,20,15,.12);
+  --line-strong: rgba(23,20,15,.24);
+  --accent: #8d2f3e;
+  --accent-soft: rgba(141,47,62,.08);
+  --btn-bg: #17140f;
+  --btn-ink: #f8f5ee;
+  --card: #fbf9f4;
+  --shadow-card: 0 26px 46px -30px rgba(60,45,25,.32);
 
-  --ink: #30251a;
-  --ink-soft: #6b5a46;
-  --ink-faint: #8d7c66;
-  --line: rgba(122,94,44,.20);
-  --line-strong: rgba(122,94,44,.34);
+  --bg-filter: none;
+  --paper-filter: brightness(1) contrast(1) saturate(1);
+  --gate-wash: rgba(0,0,0,0);
+  --gate-ink: #2c261e;
+  --gate-soft: #6e6659;
+  --pill-bg: rgba(255,253,248,.62);
+  --pill-line: rgba(40,32,20,.16);
+  --sw-a: #fcf9f2; --sw-b: #cdc3b2;
 
-  --metal-hi: #f7e6bb;
-  --metal: #cfa96a;
-  --metal-deep: #8a6a34;
-  --metal-ink: #70531f;
-  --metal-soft: rgba(178,140,74,.13);
-  --line-art: #9a7638;
-
-  --wax: #8a2739;
-  --wax-hi: #b85064;
-  --wax-deep: #56111f;
-  --lining: radial-gradient(120% 95% at 50% 0%, #ecd8ba 0%, #d6bb93 62%, #c4a67c 100%);
-  --env-paper: linear-gradient(170deg, #fdf7ec 0%, #f1e0c8 58%, #e7d2b3 100%);
-  --env-flap: linear-gradient(165deg, #fffbf2 0%, #f6e8d2 55%, #ead6b8 100%);
-  --btn-bg: #3a2b1c;
-  --btn-ink: #fbf3e6;
-  --shadow: 0 30px 66px -38px rgba(74,50,18,.5);
-  --shadow-card: 0 26px 60px -30px rgba(74,50,18,.42);
-
-  --display: "Gowun Batang", "Noto Serif KR", "Hahmlet", serif;
-  --latin: "Cormorant Garamond", "Bodoni Moda", serif;
-  --body: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --display: "Hahmlet", "Gowun Batang", "Noto Serif KR", serif;
+  --latin: "Bodoni Moda", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --script: "Great Vibes", "Snell Roundhand", cursive;
+  --body: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
 
-[data-theme="navy"] {
-  --ground: #080d1c;
-  --page-bg:
-    radial-gradient(120% 56% at 50% -8%, rgba(58,80,146,.5) 0%, rgba(8,13,28,0) 66%),
-    radial-gradient(70% 40% at 92% 96%, rgba(200,164,96,.14) 0%, rgba(8,13,28,0) 62%);
-  --velvet:
-    radial-gradient(120% 86% at 50% 0%, #1d2a52 0%, #141d3d 40%, #0c132a 76%, #070b18 100%);
-  --card: linear-gradient(168deg, #182346 0%, #101a37 54%, #1a2549 100%);
-  --card-edge: rgba(240,220,170,.3);
+[data-theme="noir"] {
+  --ground: #0d0c0b;
+  --page-glow: radial-gradient(120% 55% at 50% -10%, #262220 0%, rgba(38,34,32,0) 62%);
+  --ink: #f4f0e8;
+  --ink-soft: #b9b2a6;
+  --ink-faint: #8d867a;
+  --line: rgba(244,240,232,.15);
+  --line-strong: rgba(244,240,232,.28);
+  --accent: #d8b28a;
+  --accent-soft: rgba(216,178,138,.12);
+  --btn-bg: #f4f0e8;
+  --btn-ink: #0d0c0b;
+  --card: #151412;
+  --shadow-card: 0 26px 46px -26px rgba(0,0,0,.8);
 
-  --ink: #f4eee0;
-  --ink-soft: #b7b09e;
-  --ink-faint: #948d7c;
-  --line: rgba(226,198,140,.20);
-  --line-strong: rgba(226,198,140,.36);
-
-  --metal-hi: #f9ecc6;
-  --metal: #d9b878;
-  --metal-deep: #a2813f;
-  --metal-ink: #f0d9a6;
-  --metal-soft: rgba(226,198,140,.14);
-  --line-art: #c9a868;
-
-  --wax: #6d1a2a;
-  --wax-hi: #8f3344;
-  --wax-deep: #430d18;
-  --lining: radial-gradient(120% 95% at 50% 0%, #0b1226 0%, #050810 70%, #02040a 100%);
-  --env-paper: linear-gradient(170deg, #1c2950 0%, #131c3c 55%, #0b1229 100%);
-  --env-flap: linear-gradient(165deg, #22315c 0%, #172346 55%, #0e1733 100%);
-  --btn-bg: #d9b878;
-  --btn-ink: #0f1730;
-  --shadow: 0 34px 74px -40px rgba(0,0,0,.92);
-  --shadow-card: 0 26px 60px -26px rgba(0,0,0,.8);
+  --bg-filter: brightness(.16) contrast(1.05) saturate(.35);
+  --paper-filter: brightness(.32) contrast(1.06) saturate(.45);
+  --gate-wash: rgba(0,0,0,.25);
+  --gate-ink: #f2ede3;
+  --gate-soft: #a9a295;
+  --pill-bg: rgba(18,16,14,.58);
+  --pill-line: rgba(244,240,232,.22);
+  --sw-a: #3e3b37; --sw-b: #0b0a09;
 }
 
-[data-theme="rose"] {
-  --ground: #efe5e3;
-  --page-bg:
-    radial-gradient(130% 60% at 50% -6%, #fdf7f5 0%, rgba(253,247,245,0) 64%),
-    radial-gradient(86% 48% at 6% 100%, #e0d3d1 0%, rgba(224,211,209,0) 62%);
-  --velvet:
-    radial-gradient(120% 86% at 50% 0%, #fbf4f2 0%, #f0e2e0 40%, #e0cdcb 76%, #cdb6b4 100%);
-  --card: linear-gradient(168deg, #fffbfa 0%, #f7ecea 54%, #fdf5f3 100%);
-  --card-edge: rgba(255,255,255,.9);
+[data-theme="blush"] {
+  --ground: #f5ece9;
+  --page-glow: radial-gradient(120% 55% at 50% -10%, #fefaf8 0%, rgba(254,250,248,0) 62%);
+  --ink: #231d1c;
+  --ink-soft: #6a5b58;
+  --ink-faint: #9b8883;
+  --line: rgba(35,29,28,.12);
+  --line-strong: rgba(35,29,28,.24);
+  --accent: #a5525f;
+  --accent-soft: rgba(165,82,95,.09);
+  --btn-bg: #231d1c;
+  --btn-ink: #fbf5f3;
+  --card: #fdf7f4;
+  --shadow-card: 0 26px 46px -30px rgba(90,50,45,.3);
 
-  --ink: #392b2b;
-  --ink-soft: #6e5c5c;
-  --ink-faint: #8d7a7a;
-  --line: rgba(112,92,92,.22);
-  --line-strong: rgba(112,92,92,.36);
-
-  --metal-hi: #f4f6f7;
-  --metal: #b6b9ba;
-  --metal-deep: #7c8083;
-  --metal-ink: #5d6164;
-  --metal-soft: rgba(150,152,152,.15);
-  --line-art: #8f9497;
-
-  --wax: #7a444c;
-  --wax-hi: #9d666e;
-  --wax-deep: #4d272d;
-  --lining: radial-gradient(120% 95% at 50% 0%, #e7d6d4 0%, #cfb8b6 64%, #bfa5a3 100%);
-  --env-paper: linear-gradient(170deg, #fdf8f6 0%, #f1e3e1 58%, #e6d2d0 100%);
-  --env-flap: linear-gradient(165deg, #fffbfa 0%, #f6e9e7 55%, #e9d6d4 100%);
-  --btn-bg: #4a3a3a;
-  --btn-ink: #fdf7f5;
-  --shadow: 0 30px 66px -38px rgba(70,48,50,.46);
-  --shadow-card: 0 26px 58px -30px rgba(70,48,50,.36);
+  --bg-filter: brightness(1.02) sepia(.34) hue-rotate(-32deg) saturate(.82);
+  --paper-filter: brightness(1.01) sepia(.26) hue-rotate(-32deg) saturate(.82);
+  --gate-wash: rgba(214,150,140,.10);
+  --gate-ink: #3a2c2a;
+  --gate-soft: #7d6864;
+  --pill-bg: rgba(255,250,248,.62);
+  --pill-line: rgba(60,35,30,.16);
+  --sw-a: #fbf1ee; --sw-b: #c9a59f;
 }
 
-[data-theme="emerald"] {
-  --ground: #071e19;
-  --page-bg:
-    radial-gradient(120% 56% at 50% -8%, rgba(40,96,76,.45) 0%, rgba(7,30,25,0) 66%),
-    radial-gradient(74% 42% at 90% 98%, rgba(190,158,92,.13) 0%, rgba(7,30,25,0) 62%);
-  --velvet:
-    radial-gradient(120% 86% at 50% 0%, #154238 0%, #0e3129 40%, #0a241e 76%, #051612 100%);
-  --card: linear-gradient(168deg, #123329 0%, #0b2620 54%, #143a2f 100%);
-  --card-edge: rgba(206,178,120,.3);
+[data-theme="sage"] {
+  --ground: #0f1d17;
+  --page-glow: radial-gradient(120% 55% at 50% -10%, #1d352b 0%, rgba(29,53,43,0) 62%);
+  --ink: #eef0e6;
+  --ink-soft: #aab7a9;
+  --ink-faint: #7f8e82;
+  --line: rgba(238,240,230,.14);
+  --line-strong: rgba(238,240,230,.28);
+  --accent: #b9c7a8;
+  --accent-soft: rgba(185,199,168,.12);
+  --btn-bg: #eef0e6;
+  --btn-ink: #0f1d17;
+  --card: #15251d;
+  --shadow-card: 0 26px 46px -26px rgba(0,0,0,.7);
 
-  --ink: #f1eee2;
-  --ink-soft: #aab8a9;
-  --ink-faint: #8a9a8b;
-  --line: rgba(198,172,116,.20);
-  --line-strong: rgba(198,172,116,.36);
-
-  --metal-hi: #f2e2ba;
-  --metal: #c9ad74;
-  --metal-deep: #93783f;
-  --metal-ink: #e6d3a4;
-  --metal-soft: rgba(198,172,116,.14);
-  --line-art: #c2a76e;
-
-  --wax: #5e1c22;
-  --wax-hi: #83333a;
-  --wax-deep: #3a1014;
-  --lining: radial-gradient(120% 95% at 50% 0%, #0b2d25 0%, #04140f 70%, #010908 100%);
-  --env-paper: linear-gradient(170deg, #163f34 0%, #0d2c24 55%, #07201a 100%);
-  --env-flap: linear-gradient(165deg, #1b4a3d 0%, #11352b 55%, #08241d 100%);
-  --btn-bg: #c9ad74;
-  --btn-ink: #0a241e;
-  --shadow: 0 34px 74px -40px rgba(0,0,0,.9);
-  --shadow-card: 0 26px 60px -26px rgba(0,0,0,.78);
+  --bg-filter: brightness(.20) sepia(.6) hue-rotate(64deg) saturate(1.15);
+  --paper-filter: brightness(.40) sepia(.6) hue-rotate(64deg) saturate(1.15);
+  --gate-wash: rgba(6,24,18,.25);
+  --gate-ink: #edf0e4;
+  --gate-soft: #a3b2a2;
+  --pill-bg: rgba(10,26,20,.58);
+  --pill-line: rgba(238,240,230,.22);
+  --sw-a: #4a6a59; --sw-b: #122019;
 }
-
-/* 금은 색감마다 다른 금속으로 바뀐다 (더스티 로즈는 실버) */
-#gMetal .m1 { stop-color: var(--metal-hi); }
-#gMetal .m2 { stop-color: var(--metal); }
-#gMetal .m3 { stop-color: var(--metal-deep); }
 
 html {
   -webkit-text-size-adjust: 100%;
@@ -192,7 +162,7 @@ body {
   margin: 0;
   min-height: 100%;
   background-color: var(--ground);
-  background-image: var(--page-bg);
+  background-image: var(--page-glow);
   background-attachment: fixed;
   background-repeat: no-repeat;
   color: var(--ink);
@@ -203,43 +173,9 @@ body {
   transition: background-color .5s ease, color .5s ease;
 }
 
-.en {
-  font-family: var(--latin);
-  font-weight: 400;
-  letter-spacing: .3em;
-  text-transform: uppercase;
-  color: var(--metal-ink);
-}
-
 .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 
-/* 떠다니는 빛망울 */
-.motes {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  overflow: hidden;
-  pointer-events: none;
-}
-.motes i {
-  position: absolute;
-  bottom: -8vh;
-  width: var(--sz, 3px);
-  height: var(--sz, 3px);
-  border-radius: 50%;
-  opacity: 0;
-  background: radial-gradient(circle at 34% 32%, #fffdf3 0%, var(--metal) 52%, rgba(255,255,255,0) 74%);
-  box-shadow: 0 0 9px rgba(255,238,196,.55);
-  animation: drift linear infinite;
-}
-@keyframes drift {
-  0% { transform: translate3d(0, 0, 0) scale(.8); opacity: 0; }
-  12% { opacity: var(--op, .5); }
-  72% { opacity: var(--op, .5); }
-  100% { transform: translate3d(var(--sway, 18px), -112vh, 0) scale(1.1); opacity: 0; }
-}
-
-/* ───── 봉인된 초대장: 봉투 덮개와 왁스 씰 ───── */
+/* ───── 봉인된 초대장: 실사 리넨 봉투와 입체 봉랍 ───── */
 .gate {
   position: fixed;
   inset: 0;
@@ -248,114 +184,146 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: calc(14px + env(safe-area-inset-top)) 18px calc(14px + env(safe-area-inset-bottom));
+  gap: 22px;
+  padding: calc(14px + env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom));
   overflow: hidden;
-  background: var(--velvet);
+  background: #e7dfd0;
   touch-action: none;
   -webkit-user-select: none;
   user-select: none;
   transition: opacity .5s ease;
   --p: 0;
+  --lift: 0;
+  --slide: 0px;
 }
 .gate[hidden] { display: none; }
 
-.gate-arch {
+.gate-bg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  display: block;
+  object-fit: cover;
+  filter: var(--bg-filter);
+  transform: scale(1.03);
   pointer-events: none;
-  opacity: .85;
+}
+.gate-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 92% at 50% 42%, rgba(255,255,255,0) 50%, rgba(60,45,25,.20) 100%),
+    var(--gate-wash);
 }
 
-/* 봉투: 안쪽 라이닝, 쏙 올라오는 초대장 카드, 앞주머니, 위로 열리는 덮개 */
+/* 봉투: 안쪽 라이닝, 쏙 올라오는 초대장 카드, 앞주머니, 위로 열리는 덮개, 봉랍 */
 .env {
   position: relative;
   z-index: 3;
-  width: min(78vw, 322px);
+  width: min(74vw, 308px);
   aspect-ratio: 5 / 6.4;
-  transform: translateY(calc(var(--p) * 7vh));
+  transform: translateY(calc(var(--p) * 6vh));
   will-change: transform;
+  box-shadow:
+    0 34px 56px -26px rgba(60,42,20,.55),
+    0 12px 18px -12px rgba(60,42,20,.34);
+  border-radius: 3px;
 }
+
 .env-lining {
   position: absolute;
   inset: 0;
   z-index: 1;
-  border-radius: 5px;
-  background: var(--lining);
-  box-shadow: 0 36px 70px -38px rgba(0,0,0,.6), inset 0 10px 26px rgba(0,0,0,.22);
+  border-radius: 3px;
+  overflow: hidden;
+  background: #d6cbb5 url("env/env-linen.jpg") center / cover no-repeat;
+  filter: var(--paper-filter);
   transform: translateY(var(--slide, 0px));
   pointer-events: none;
 }
 .env-lining::after {
   content: "";
   position: absolute;
-  inset: 9px;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  pointer-events: none;
+  inset: 0;
+  background:
+    radial-gradient(95% 72% at 50% 42%, rgba(0,0,0,0) 38%, rgba(24,14,4,.46) 100%),
+    linear-gradient(180deg, rgba(40,28,14,.40) 0%, rgba(40,28,14,0) 26%);
 }
 
+/* 초대장 카드: 깨끗한 화이트 + 실제 웨딩화보 + 필기체 You're Invited */
 .env-card {
   position: absolute;
   left: 6.5%;
   right: 6.5%;
-  top: 8%;
-  bottom: 8%;
+  top: 7.5%;
+  bottom: 7.5%;
   z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
-  padding: 22px 10px 14px;
-  text-align: center;
-  border-radius: 3px 3px 2px 2px;
-  background: var(--card);
-  box-shadow: 0 0 0 1px var(--line-strong), 0 20px 40px -22px rgba(0,0,0,.45);
+  padding: 5.4% 5.4% 0;
+  border-radius: 3px;
+  background: #fffefb;
+  box-shadow:
+    0 0 0 1px rgba(60,45,25,.07),
+    0 18px 30px -16px rgba(50,36,18,.5);
+  overflow: hidden;
   transform: translateY(calc(var(--lift, 0) * -72%)) scale(calc(1 + var(--lift, 0) * .04));
-  transition: background .5s ease;
-  pointer-events: none;
   will-change: transform;
-}
-.env-card::before {
-  content: "";
-  position: absolute;
-  inset: 6px;
-  border: 1px solid var(--line);
-  border-radius: 2px;
   pointer-events: none;
 }
-.env-card > * { position: relative; }
-.gate .env-card .crest { width: 84px; height: 20px; margin: 0 auto 12px; }
-.gate .env-card .en { margin: 0; font-size: 9px; letter-spacing: .32em; text-indent: .32em; }
-.gate .env-card h1 { font-size: 24px; margin-top: 8px; }
-.gate .env-card h1 .amp { font-size: 12px; }
-.gate .env-card .names-en { margin-top: 7px; }
-.gate .env-card .rule { margin: 12px auto 10px; }
-.gate .env-card .date { font-size: 12px; }
-.gate .env-card .date-en { margin-top: 4px; font-size: 9.5px; }
-.card-note {
-  margin: 13px 0 0;
-  font-family: var(--display);
-  font-size: 11.5px;
-  line-height: 1.75;
-  letter-spacing: -.01em;
-  color: var(--ink-faint);
-  word-break: keep-all;
+.env-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 2px;
+  overflow: hidden;
+  background: #ece7da;
+}
+.env-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 46%;
+}
+.env-script {
+  margin: 4.5% 0 0;
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: clamp(30px, 10.4vw, 43px);
+  line-height: 1.08;
+  letter-spacing: 0;
+  color: #182230;
+  white-space: nowrap;
+}
+.env-names {
+  margin: 2.5% 0 0;
+  font-family: var(--latin);
+  font-size: 8.5px;
+  letter-spacing: .34em;
+  text-indent: .34em;
+  text-transform: uppercase;
+  color: #7b7568;
 }
 
 .env-pocket {
   position: absolute;
   inset: 0;
   z-index: 3;
-  clip-path: polygon(0 0, 50% 26%, 100% 0, 100% 100%, 0 100%);
-  background: var(--env-paper);
-  border-radius: 0 0 5px 5px;
-  transition: background .5s ease;
+  clip-path: polygon(0 0, 50% 26.5%, 100% 0, 100% 100%, 0 100%);
+  background: #ece4d4 url("env/env-linen.jpg") center / cover no-repeat;
+  filter: var(--paper-filter) drop-shadow(0 3px 4px rgba(60,45,25,.28));
   transform: translateY(var(--slide, 0px));
   pointer-events: none;
+}
+.env-pocket::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,0) 20%),
+    linear-gradient(0deg, rgba(60,45,25,.16) 0%, rgba(60,45,25,0) 30%);
 }
 .env-edge {
   position: absolute;
@@ -364,43 +332,16 @@ body {
   height: 100%;
   display: block;
 }
-.env-monogram {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 11%;
-  text-align: center;
-  color: var(--metal-ink);
-  pointer-events: none;
-}
-.env-monogram-names {
-  display: block;
-  font-family: var(--latin);
-  font-size: 12px;
-  letter-spacing: .34em;
-  text-indent: .34em;
-  text-transform: uppercase;
-  opacity: .9;
-}
-.env-monogram-date {
-  display: block;
-  margin-top: 5px;
-  font-family: var(--latin);
-  font-size: 10px;
-  letter-spacing: .3em;
-  text-indent: .3em;
-  opacity: .75;
-}
 
 .env-flap {
   position: absolute;
   left: 0;
   right: 0;
   top: 0;
-  height: 58%;
+  height: 58.5%;
   z-index: 4;
   transform-origin: 50% 0%;
-  transform: perspective(1300px) translateY(var(--slide, 0px)) rotateX(calc(var(--p) * -174deg));
+  transform: perspective(1400px) translateY(var(--slide, 0px)) rotateX(calc(var(--p) * -172deg));
   transform-style: preserve-3d;
   pointer-events: none;
   will-change: transform;
@@ -413,80 +354,130 @@ body {
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   pointer-events: none;
+  background: #ece4d4 url("env/env-linen.jpg") 50% 10% / 130% auto no-repeat;
+  filter: var(--paper-filter) drop-shadow(0 5px 6px rgba(60,45,25,.46));
 }
-.flap-face.front { background: var(--env-flap); }
-.flap-face.back { background: var(--lining); transform: rotateX(180deg); }
+.flap-face.front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,0) 16%, rgba(255,255,255,0) 62%, rgba(70,50,25,.18) 100%);
+}
 .flap-edge {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
+  pointer-events: none;
 }
+.flap-face.back {
+  transform: rotateX(180deg);
+  background-position: 50% 86%;
+}
+.flap-face.back::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(44,30,14,.26) 0%, rgba(44,30,14,.44) 100%);
+}
+
 .env > .seal {
   position: absolute;
   left: 50%;
-  top: 56.5%;
-  width: 100px;
-  height: 100px;
+  top: 55.5%;
+  width: 32%;
+  aspect-ratio: 1;
   margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
   z-index: 5;
-  transform: translate(-50%, -46%) scale(calc(1 - var(--p) * .18));
+  cursor: pointer;
+  transform: translate(-50%, -46%) scale(calc(1 - var(--p) * .22)) rotate(calc(var(--p) * -10deg));
   opacity: clamp(0, calc(1 - var(--p) * 2.6), 1);
-  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 7px 7px rgba(50,20,18,.34));
 }
-.env > .seal .seal-face { width: 70px; height: 70px; }
+.env > .seal img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.env > .seal:active { transform: translate(-50%, -46%) scale(.96); }
+.env > .seal:focus { outline: none; }
+.env > .seal:focus-visible,
+.gate-moods button:focus-visible,
+.mood button:focus-visible,
+.copy:focus-visible,
+.submit:focus-visible,
+.replay:focus-visible,
+.shot:focus-visible,
+.acc summary:focus-visible,
+.icard-tabs button:focus-visible,
+.icard-save:focus-visible,
+.lb-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
 .gate.flap-back .env > .seal { pointer-events: none; }
-.gate.flap-back .gate-moods,
-.gate.flap-back .gate-hint { opacity: 0; pointer-events: none; }
 
 .gate-hint {
   position: relative;
   z-index: 6;
-  margin-top: 6px;
   text-align: center;
+  color: var(--gate-ink);
   transition: opacity .25s ease;
 }
 .swipe {
   display: block;
   width: 1px;
-  height: 20px;
-  margin: 0 auto 8px;
-  background: linear-gradient(180deg, transparent, var(--metal));
+  height: 22px;
+  margin: 0 auto 10px;
+  background: linear-gradient(180deg, transparent, var(--gate-soft));
   animation: swipeUp 2.1s ease-in-out infinite;
 }
 @keyframes swipeUp {
   0%, 100% { transform: translateY(4px); opacity: .25; }
   50% { transform: translateY(-4px); opacity: 1; }
 }
-.gate-hint .seal-hint { margin: 0; }
+.gate-hint .seal-hint {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: .04em;
+  color: var(--gate-ink);
+  text-shadow: 0 1px 10px rgba(255,255,255,.35);
+}
+[data-theme="noir"] .gate-hint .seal-hint,
+[data-theme="sage"] .gate-hint .seal-hint { text-shadow: 0 1px 12px rgba(0,0,0,.5); }
 
 .gate-moods {
-  position: relative;
+  position: absolute;
+  left: 50%;
+  bottom: calc(26px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
   z-index: 6;
   display: flex;
   gap: 2px;
-  padding: 3px 4px;
-  border: 1px solid var(--line-strong);
-  border-radius: 40px;
-  background: rgba(0,0,0,.12);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  padding: 4px;
+  border: 1px solid var(--pill-line);
+  border-radius: 44px;
+  background: var(--pill-bg);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   transition: opacity .3s ease;
+  white-space: nowrap;
 }
 .gate-moods button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  min-height: 40px;
-  padding: 0 8px;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 11px;
   font-family: var(--body);
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 500;
   letter-spacing: -.02em;
-  white-space: nowrap;
-  color: var(--ink-soft);
+  color: var(--gate-soft);
   background: transparent;
   border: 0;
   border-radius: 30px;
@@ -494,11 +485,14 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 .gate-moods button[aria-pressed="true"] {
-  color: var(--metal-ink);
-  background: var(--metal-soft);
-  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--gate-ink);
+  background: rgba(255,255,255,.36);
+  box-shadow: inset 0 0 0 1px var(--pill-line);
 }
+[data-theme="noir"] .gate-moods button[aria-pressed="true"],
+[data-theme="sage"] .gate-moods button[aria-pressed="true"] { background: rgba(255,255,255,.12); }
 .gate-moods .swatch { width: 10px; height: 10px; flex: 0 0 10px; }
+.gate.flap-back .gate-moods { opacity: 0; pointer-events: none; }
 
 .gate.opening .env {
   transform: translateY(8vh) scale(.96);
@@ -513,163 +507,13 @@ body {
   inset: 0;
   z-index: 5;
   opacity: 0;
-  background: radial-gradient(60% 42% at 50% 52%, rgba(255,248,226,.95) 0%, rgba(255,242,208,.4) 34%, rgba(255,240,200,0) 68%);
+  background: radial-gradient(60% 42% at 50% 52%, rgba(255,250,236,.95) 0%, rgba(255,244,216,.4) 34%, rgba(255,240,200,0) 68%);
   transition: opacity 1s ease .18s;
   pointer-events: none;
 }
 .gate.opening .glow { opacity: 1; }
 
-.crest {
-  display: block;
-  width: 104px;
-  height: 24px;
-  margin: 0 auto 20px;
-  color: var(--metal);
-}
-
-.gate h1 {
-  margin: 12px 0 0;
-  font-family: var(--display);
-  font-weight: 500;
-  font-size: 30px;
-  line-height: 1.5;
-  letter-spacing: -.01em;
-  color: var(--ink);
-  word-break: keep-all;
-}
-.gate h1 .name { display: block; }
-.gate h1 .amp {
-  display: block;
-  margin: 2px 0;
-  font-size: 15px;
-  color: var(--metal);
-  letter-spacing: .4em;
-  text-indent: .4em;
-}
-
-.gate .names-en {
-  margin: 10px 0 0;
-  font-family: var(--latin);
-  font-size: 9.5px;
-  letter-spacing: .3em;
-  text-indent: .3em;
-  text-transform: uppercase;
-  color: var(--metal-ink);
-}
-.gate .rule {
-  display: block;
-  width: 56px;
-  height: 1px;
-  margin: 20px auto 18px;
-  background: linear-gradient(90deg, transparent, var(--metal), transparent);
-}
-.gate .date {
-  margin: 0;
-  font-family: var(--display);
-  font-size: 13.5px;
-  letter-spacing: .06em;
-  color: var(--ink-soft);
-}
-.gate .date-en {
-  display: block;
-  margin-top: 6px;
-  font-family: var(--latin);
-  font-size: 10.5px;
-  letter-spacing: .22em;
-  color: var(--metal-ink);
-}
-
-.seal {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 104px;
-  height: 104px;
-  margin: 26px auto 0;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.seal:active { transform: scale(.97); }
-.seal:focus { outline: none; }
-.seal:focus-visible {
-  outline: 1px solid var(--metal);
-  outline-offset: 6px;
-  border-radius: 50%;
-}
-
-textarea:focus-visible,
-input:focus-visible {
-  outline: 1px solid var(--metal);
-  outline-offset: 2px;
-}
-.mood button:focus-visible,
-.copy:focus-visible,
-.submit:focus-visible,
-.replay:focus-visible,
-.shot:focus-visible,
-.acc summary:focus-visible {
-  outline: 1px solid var(--metal);
-  outline-offset: 2px;
-}
-.seal-beads {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.seal-face {
-  position: relative;
-  display: grid;
-  grid-template-columns: auto auto auto;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  font-family: var(--latin);
-  font-size: 14px;
-  letter-spacing: .04em;
-  color: #f4e2d0;
-  text-shadow: 0 1px 0 rgba(0,0,0,.3);
-  background: radial-gradient(96% 96% at 34% 30%, var(--wax-hi) 0%, var(--wax) 52%, var(--wax-deep) 100%);
-  box-shadow:
-    inset 0 0 0 1px rgba(255,228,206,.22),
-    inset 0 -5px 10px rgba(0,0,0,.32),
-    0 4px 10px -6px rgba(40,6,14,.65);
-  transition: box-shadow .5s ease;
-}
-.seal-face .amp-sm { font-size: 9px; color: #f0cfa8; }
-.seal::after {
-  content: "";
-  position: absolute;
-  inset: 15px;
-  border-radius: 50%;
-  border: 1px solid rgba(255,226,196,.42);
-  pointer-events: none;
-}
-
-.seal-hint {
-  margin: 16px 0 0;
-  font-size: 12px;
-  letter-spacing: .04em;
-  color: var(--metal-ink);
-}
-.seal-hint .dot {
-  display: inline-block;
-  width: 4px;
-  height: 4px;
-  margin: 0 7px 2px;
-  border-radius: 50%;
-  background: var(--metal);
-  vertical-align: middle;
-}
-
-/* 마법 가루 */
+/* 마법 가루 (봉랍이 열리는 순간) */
 .dust { position: fixed; inset: 0; z-index: 130; pointer-events: none; }
 .dust i {
   position: absolute;
@@ -704,7 +548,7 @@ input:focus-visible {
   width: 100%;
   max-width: 620px;
   margin: 0 auto;
-  padding-bottom: calc(46px + env(safe-area-inset-bottom));
+  padding-bottom: calc(52px + env(safe-area-inset-bottom));
 }
 
 .mood {
@@ -712,13 +556,13 @@ input:focus-visible {
   top: 0;
   z-index: 40;
   display: flex;
-  gap: 5px;
-  padding: calc(9px + env(safe-area-inset-top)) 11px 9px;
+  gap: 4px;
+  padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
   background: var(--ground);
-  background: color-mix(in srgb, var(--ground) 84%, transparent);
+  background: color-mix(in srgb, var(--ground) 82%, transparent);
   border-bottom: 1px solid var(--line);
-  -webkit-backdrop-filter: blur(16px) saturate(1.15);
-  backdrop-filter: blur(16px) saturate(1.15);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+  backdrop-filter: blur(18px) saturate(1.1);
 }
 .mood button {
   flex: 1 1 0;
@@ -731,7 +575,7 @@ input:focus-visible {
   gap: 5px;
   padding: 0 2px 3px;
   font-family: var(--body);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: -.02em;
   white-space: nowrap;
@@ -742,28 +586,29 @@ input:focus-visible {
   -webkit-tap-highlight-color: transparent;
   transition: color .3s ease;
 }
-.mood button[aria-pressed="true"] { color: var(--metal-ink); }
+.mood button[aria-pressed="true"] { color: var(--ink); }
 .mood button[aria-pressed="true"]::after {
   content: "";
   position: absolute;
-  left: 16%;
-  right: 16%;
-  bottom: 4px;
-  height: 1px;
-  background: var(--metal);
+  left: 18%;
+  right: 18%;
+  bottom: 3px;
+  height: 1.5px;
+  background: var(--ink);
 }
 .mood button:active { opacity: .7; }
 .swatch {
-  width: 9px;
-  height: 9px;
-  flex: 0 0 9px;
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
   border-radius: 50%;
-  border: 1px solid rgba(0,0,0,.16);
+  border: 1px solid rgba(0,0,0,.14);
 }
-.swatch.c1 { background: linear-gradient(140deg, #fdf4e3, #cfa96a); }
-.swatch.c2 { background: linear-gradient(140deg, #24305c, #070b18); }
-.swatch.c3 { background: linear-gradient(140deg, #f7ecea, #b6b9ba); }
-.swatch.c4 { background: linear-gradient(140deg, #2a6a56, #071e19); }
+.swatch.c1 { background: linear-gradient(140deg, var(--sw-a), var(--sw-b)); }
+.swatch.c2 { background: linear-gradient(140deg, #fbf8f2, #cec4b2); }
+.swatch.c3 { background: linear-gradient(140deg, #3e3b37, #0b0a09); }
+.swatch.c4 { background: linear-gradient(140deg, #fbf1ee, #c9a59f); }
+.swatch.c5 { background: linear-gradient(140deg, #4a6a59, #122019); }
 
 /* 배경음악 토글 */
 .mood .bgm-toggle {
@@ -772,7 +617,7 @@ input:focus-visible {
   margin-left: 2px;
   padding: 0;
   gap: 0;
-  color: var(--metal-ink);
+  color: var(--ink-soft);
   border-left: 1px solid var(--line);
 }
 .mood .bgm-toggle svg {
@@ -781,14 +626,8 @@ input:focus-visible {
   height: 20px;
   overflow: visible;
 }
-.mood .bgm-toggle .wave {
-  opacity: 1;
-  transition: opacity .25s ease;
-}
-.mood .bgm-toggle .slash {
-  opacity: 0;
-  transition: opacity .25s ease;
-}
+.mood .bgm-toggle .wave { opacity: 1; transition: opacity .25s ease; }
+.mood .bgm-toggle .slash { opacity: 0; transition: opacity .25s ease; }
 .mood .bgm-toggle[aria-pressed="false"] { color: var(--ink-faint); }
 .mood .bgm-toggle[aria-pressed="false"] .wave { opacity: 0; }
 .mood .bgm-toggle[aria-pressed="false"] .slash { opacity: 1; }
@@ -799,94 +638,93 @@ input:focus-visible {
   50% { opacity: 1; }
 }
 
-/* 프롤로그 */
-.hero { padding: 34px 18px 0; text-align: center; }
-.pendant {
-  display: block;
-  width: 44px;
-  height: 53px;
-  margin: 0 auto 10px;
-  color: var(--metal);
-}
-.pendant.sm { width: 32px; height: 38px; margin-bottom: 6px; }
-
-.hero .prologue {
-  margin: 0 0 10px;
-  font-family: var(--display);
-  font-size: 11.5px;
-  letter-spacing: .42em;
-  text-indent: .42em;
-  color: var(--metal-ink);
-}
-.hero h2 {
+/* 프롤로그: 매거진 커버처럼 여백과 타이포가 먼저 서는 히어로 */
+.hero { padding: 44px 22px 0; text-align: center; }
+.hero .eyebrow {
   margin: 0;
   font-family: var(--latin);
-  font-weight: 400;
-  font-size: 23px;
-  line-height: 1.35;
-  letter-spacing: .12em;
-  color: var(--ink);
-}
-.hero h2 .small {
-  display: block;
-  margin-bottom: 6px;
-  font-family: var(--latin);
-  font-size: 10px;
-  letter-spacing: .34em;
-  text-indent: .34em;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: .46em;
+  text-indent: .46em;
   text-transform: uppercase;
-  color: var(--metal-ink);
+  color: var(--ink-faint);
+}
+.hero h1 {
+  margin: 16px 0 0;
+  font-family: var(--latin);
+  font-weight: 400;
+  font-size: clamp(31px, 10.2vw, 50px);
+  line-height: 1.04;
+  letter-spacing: -.005em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.hero h1 .amp {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+  padding: 0 .04em;
+}
+.hero-kr {
+  margin: 16px 0 0;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: .22em;
+  text-indent: .22em;
+  color: var(--ink-soft);
+}
+.hero-kr .heart { color: var(--accent); font-size: 12px; vertical-align: 1px; }
+.hero-date {
+  margin: 12px 0 0;
+  font-family: var(--latin);
+  font-weight: 400;
+  font-size: 12.5px;
+  letter-spacing: .26em;
+  text-indent: .26em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
 }
 
 .film {
   position: relative;
-  width: min(100%, calc(min(64svh, 540px) * 0.5625));
+  width: min(100%, calc(min(66svh, 560px) * 0.5625));
   aspect-ratio: 9 / 16;
-  margin: 26px auto 0;
+  margin: 30px auto 0;
 }
 @supports not (height: 100svh) {
-  .film { width: min(100%, calc(min(64vh, 540px) * 0.5625)); }
+  .film { width: min(100%, calc(min(66vh, 560px) * 0.5625)); }
 }
-.plate-mat, .film-mat {
+.film-mat {
   position: relative;
   height: 100%;
-  padding: 13px;
+  border-radius: 22px;
   overflow: hidden;
-  background: var(--card);
-  border-radius: 50% 50% 3px 3px / 24.5% 24.5% 3px 3px;
-  box-shadow: inset 0 0 0 1px var(--line), var(--shadow-card);
+  background: #121212;
+  box-shadow: var(--shadow-card);
 }
-.plate-mat > img, .film-mat > video {
+.film-mat > video {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 50% 50% 2px 2px / 23.1% 23.1% 2px 2px;
   background: #0d0d0d;
-}
-.plate-mat > img { transform: scale(1.05); }
-.film-mat > video { cursor: pointer; }
-.plate-mat > img { background: transparent; }
-.film-frame, .plate-frame {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
+  cursor: pointer;
 }
 
 .play {
   position: absolute;
   inset: 0;
   margin: auto;
-  width: 74px;
-  height: 74px;
+  width: 76px;
+  height: 76px;
   padding: 0;
   border-radius: 50%;
-  border: 1px solid rgba(255,246,224,.72);
-  background: rgba(24,18,10,.3);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255,255,255,.8);
+  background: rgba(16,14,12,.3);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   color: #fff;
   cursor: pointer;
   display: flex;
@@ -898,7 +736,7 @@ input:focus-visible {
   content: "";
   width: 0;
   height: 0;
-  border-left: 15px solid #fdf6e6;
+  border-left: 15px solid #fffdf8;
   border-top: 10px solid transparent;
   border-bottom: 10px solid transparent;
   margin-left: 5px;
@@ -909,7 +747,7 @@ input:focus-visible {
   position: absolute;
   inset: -1px;
   border-radius: 50%;
-  border: 1px solid rgba(255,246,224,.55);
+  border: 1px solid rgba(255,255,255,.55);
   animation: playPulse 2.4s ease-out infinite;
   pointer-events: none;
 }
@@ -919,7 +757,7 @@ input:focus-visible {
 }
 
 .film-cap {
-  margin: 14px 0 0;
+  margin: 15px 0 0;
   font-size: 12px;
   letter-spacing: .02em;
   color: var(--ink-faint);
@@ -928,13 +766,13 @@ input:focus-visible {
   margin: 8px 0 0;
   font-size: 12px;
   line-height: 1.6;
-  color: var(--metal-ink);
+  color: var(--accent);
 }
 .film-note[hidden] { display: none; }
 
 .intro {
-  margin: 30px 20px 0;
-  padding: 26px 4px;
+  margin: 44px 22px 0;
+  padding: 30px 4px;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   text-align: center;
@@ -942,155 +780,123 @@ input:focus-visible {
 .intro p {
   margin: 0;
   font-family: var(--display);
-  font-size: 15px;
+  font-weight: 400;
+  font-size: 16.5px;
   line-height: 2.05;
   color: var(--ink);
   word-break: keep-all;
 }
 .intro .couple {
-  margin-top: 14px;
+  margin-top: 16px;
   font-family: var(--latin);
-  font-size: 10px;
-  letter-spacing: .32em;
-  text-indent: .32em;
+  font-size: 10.5px;
+  letter-spacing: .34em;
+  text-indent: .34em;
   text-transform: uppercase;
-  color: var(--metal-ink);
+  color: var(--ink-faint);
 }
 
 /* 이야기 장 */
 .story {
-  padding: 44px 20px 0;
+  padding: 58px 20px 0;
   text-align: center;
 }
-.story:first-of-type { padding-top: 38px; }
+.story:first-of-type { padding-top: 46px; }
 
 .ch-num {
   margin: 0;
   font-family: var(--display);
-  font-size: 11px;
+  font-weight: 500;
+  font-size: 11.5px;
   letter-spacing: .4em;
   text-indent: .4em;
-  color: var(--metal-ink);
+  color: var(--accent);
 }
 .story h3, .chapter h2 {
-  margin: 8px 0 0;
+  margin: 10px 0 0;
   font-family: var(--display);
   font-weight: 500;
-  font-size: 22px;
-  line-height: 1.55;
+  font-size: 24px;
+  line-height: 1.5;
   letter-spacing: -.01em;
   color: var(--ink);
   word-break: keep-all;
 }
-.sprig {
-  display: block;
-  width: 92px;
-  height: 18px;
-  margin: 16px auto 0;
-  color: var(--metal);
-  opacity: .9;
-}
 
 .plate {
-  width: min(100%, calc(86svh * 0.5625));
-  margin: 24px auto 0;
+  width: 100%;
+  margin: 26px auto 0;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
 }
-@supports not (height: 100svh) {
-  .plate { width: min(100%, calc(86vh * 0.5625)); }
+.plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
 }
 .story-text {
-  margin: 24px auto 0;
-  max-width: 40ch;
-  font-size: 15px;
+  margin: 26px auto 0;
+  max-width: 34ch;
+  font-size: 15.5px;
   line-height: 2;
   color: var(--ink-soft);
   word-break: keep-all;
 }
-.story-text em {
-  font-style: normal;
-  color: var(--ink);
-}
+.story-text em { font-style: normal; color: var(--ink); }
 
 .tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 16px auto 0;
-  padding: 7px 14px;
+  display: inline-block;
+  margin: 20px auto 0;
+  padding-bottom: 3px;
   font-family: var(--latin);
   font-size: 10.5px;
-  letter-spacing: .18em;
+  letter-spacing: .24em;
   text-transform: uppercase;
-  color: var(--metal-ink);
-  border: 1px solid var(--line-strong);
-  border-radius: 2px;
-}
-.tag::before {
-  content: "";
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--metal);
-}
-
-.hand {
-  display: block;
-  margin: 22px auto 0;
-  width: 40px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+  color: var(--ink-faint);
+  border-bottom: 1px solid var(--line-strong);
 }
 
 /* 갤러리 */
 .chapter {
-  padding: 54px 20px 0;
+  padding: 62px 20px 0;
   text-align: center;
 }
 .chapter .lead {
-  margin: 12px 0 0;
-  font-size: 13.5px;
-  color: var(--ink-faint);
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: var(--ink-soft);
   word-break: keep-all;
 }
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 7px;
-  margin: 24px 0 0;
+  gap: 6px;
+  margin: 26px 0 0;
 }
 .shot {
   position: relative;
   display: block;
   width: 100%;
-  padding: 5px;
+  padding: 0;
   border: 0;
   background: var(--card);
-  box-shadow: inset 0 0 0 1px var(--line), 0 18px 34px -26px rgba(50,34,12,.7);
-  border-radius: 2px;
+  border-radius: 14px;
   overflow: hidden;
   cursor: zoom-in;
   -webkit-tap-highlight-color: transparent;
   transition: opacity .25s ease;
+  box-shadow: 0 14px 26px -22px rgba(0,0,0,.45);
 }
 .shot:active { opacity: .8; }
-.shot img { display: block; width: 100%; height: auto; border-radius: 1px; }
+.shot img { display: block; width: 100%; height: auto; }
 .shot.tall { grid-row: span 2; }
 .shot.tall img { height: 100%; object-fit: cover; }
 
-.story, .chapter, .brand { scroll-margin-top: 74px; }
-
-.page::after {
-  content: "";
-  position: fixed;
-  top: 9px;
-  bottom: 9px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(calc(100% - 18px), 600px);
-  border: 1px solid var(--line);
-  pointer-events: none;
-  z-index: 6;
-}
+.story, .chapter, .brand { scroll-margin-top: 78px; }
 
 .hint {
   margin: 16px 0 0;
@@ -1099,9 +905,84 @@ input:focus-visible {
 }
 
 /* 예식 안내 */
+.couple-names {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  margin: 32px 0 0;
+}
+.couple-names > div {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 2px 6px;
+  text-align: center;
+}
+.couple-names > div + div { border-left: 1px solid var(--line); }
+.couple-names .role {
+  display: block;
+  font-family: var(--display);
+  font-size: 11px;
+  letter-spacing: .3em;
+  text-indent: .3em;
+  color: var(--ink-faint);
+}
+.couple-names .nm {
+  display: block;
+  margin-top: 7px;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: .04em;
+}
+.couple-names .rom {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--latin);
+  font-size: 9.5px;
+  letter-spacing: .24em;
+  color: var(--ink-faint);
+}
+
+.clock {
+  display: flex;
+  justify-content: center;
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.clock li {
+  flex: 1 1 0;
+  max-width: 88px;
+  padding: 2px 0;
+  text-align: center;
+}
+.clock li + li { border-left: 1px solid var(--line); }
+.clock b {
+  display: block;
+  font-family: var(--latin);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.12;
+  letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+}
+.clock span {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  letter-spacing: .16em;
+  color: var(--ink-faint);
+}
+.count-note {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--ink-faint);
+}
+
 .facts {
-  margin: 26px 0 0;
-  border-top: 1px solid var(--line);
+  margin: 32px 0 0;
+  border-top: 1px solid var(--line-strong);
 }
 .facts > div {
   display: flex;
@@ -1115,7 +996,7 @@ input:focus-visible {
   font-family: var(--display);
   font-size: 12px;
   letter-spacing: .18em;
-  color: var(--metal-ink);
+  color: var(--ink-faint);
   padding-top: 3px;
 }
 .facts dd {
@@ -1135,7 +1016,7 @@ input:focus-visible {
 .map {
   margin: 24px 0 0;
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: 16px;
   overflow: hidden;
   background: var(--card);
 }
@@ -1163,7 +1044,7 @@ input:focus-visible {
   font-size: 11.5px;
   font-weight: 500;
   letter-spacing: .16em;
-  color: var(--metal-ink);
+  color: var(--ink-faint);
   padding-top: 4px;
 }
 .ways span { min-width: 0; }
@@ -1207,7 +1088,7 @@ input:focus-visible {
 .acc summary .sign::after {
   content: "";
   position: absolute;
-  background: var(--metal);
+  background: var(--ink-faint);
 }
 .acc summary .sign::before { left: 0; right: 0; top: 6.5px; height: 1px; }
 .acc summary .sign::after { top: 0; bottom: 0; left: 6.5px; width: 1px; transition: opacity .25s ease; }
@@ -1237,14 +1118,14 @@ input:focus-visible {
   font-family: var(--body);
   font-size: 12px;
   letter-spacing: .04em;
-  color: var(--metal-ink);
+  color: var(--ink);
   background: transparent;
   border: 1px solid var(--line-strong);
-  border-radius: 2px;
+  border-radius: 999px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.copy.done { color: var(--btn-ink); background: var(--metal-ink); border-color: var(--metal-ink); }
+.copy.done { color: var(--btn-ink); background: var(--btn-bg); border-color: var(--btn-bg); }
 
 /* 방명록 */
 .gb-form { display: grid; gap: 12px; margin-top: 22px; text-align: left; }
@@ -1253,34 +1134,39 @@ input:focus-visible {
   display: block;
   width: 100%;
   margin-top: 6px;
-  padding: 12px 12px;
+  padding: 12px 13px;
   font-family: var(--body);
   font-size: 16px;
   line-height: 1.6;
   color: var(--ink);
-  background: transparent;
+  background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: 12px;
   outline: none;
   -webkit-appearance: none;
   appearance: none;
   transition: border-color .25s ease;
 }
+textarea:focus-visible, input:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
 .gb-form input::placeholder, .gb-form textarea::placeholder { color: var(--ink-faint); }
-.gb-form input:focus, .gb-form textarea:focus { border-color: var(--metal); }
+.gb-form input:focus, .gb-form textarea:focus { border-color: var(--accent); }
 .gb-form textarea { resize: vertical; min-height: 86px; }
 
 .submit {
   min-height: 52px;
   margin-top: 4px;
   font-family: var(--display);
+  font-weight: 500;
   font-size: 14.5px;
   letter-spacing: .16em;
   text-indent: .16em;
   color: var(--btn-ink);
   background: var(--btn-bg);
   border: 0;
-  border-radius: 2px;
+  border-radius: 14px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: opacity .25s ease;
@@ -1296,73 +1182,67 @@ input:focus-visible {
 .gb-empty { margin: 20px 0 0; padding: 18px 0; text-align: center; font-size: 13px; color: var(--ink-faint); }
 
 /* 브랜드 */
-.brand { margin: 48px 20px 0; text-align: center; }
+.brand { margin: 56px 20px 0; text-align: center; }
 .brand .badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 8px 16px;
+  display: inline-block;
   font-family: var(--display);
-  font-size: 11.5px;
-  letter-spacing: .18em;
-  color: var(--metal-ink);
-  border: 1px solid var(--line-strong);
-  border-radius: 2px;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: .3em;
+  text-indent: .3em;
+  color: var(--ink);
 }
-.brand .badge svg { width: 34px; height: 13px; color: var(--metal); }
 .brand .latin {
   margin: 10px 0 0;
   font-family: var(--latin);
   font-size: 10px;
-  letter-spacing: .36em;
-  text-indent: .36em;
-  color: var(--metal-ink);
-  opacity: .85;
+  letter-spacing: .4em;
+  text-indent: .4em;
+  color: var(--ink-faint);
 }
 .brand .note {
-  margin: 18px 0 0;
+  margin: 20px 0 0;
   font-size: 11.5px;
   line-height: 1.9;
   color: var(--ink-faint);
   word-break: keep-all;
 }
 .replay {
-  margin-top: 22px;
-  padding: 11px 18px;
+  margin-top: 24px;
+  padding: 11px 20px;
   min-height: 44px;
   font-family: var(--body);
-  font-size: 12px;
+  font-size: 12.5px;
   letter-spacing: .04em;
   color: var(--ink-soft);
   background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 2px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
 /* 청첩장 안내: QR 실시간 반영과 한 장 이미지 초대장 */
-.guide { margin-top: 26px; text-align: left; }
+.guide { margin-top: 28px; text-align: left; }
 .qr-note {
   display: flex;
-  gap: 13px;
-  padding: 18px 15px;
+  gap: 14px;
+  padding: 20px 18px;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 3px;
-  box-shadow: 0 16px 34px -28px rgba(50,34,12,.6);
+  border-radius: 18px;
 }
 .qr-note .qr-ico {
-  flex: 0 0 44px;
-  width: 44px;
-  height: 44px;
-  color: var(--metal-deep);
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  color: var(--accent);
 }
 .qr-note b {
   display: block;
   font-family: var(--display);
   font-weight: 500;
-  font-size: 15px;
+  font-size: 15.5px;
   line-height: 1.55;
   letter-spacing: -.01em;
   color: var(--ink);
@@ -1378,41 +1258,41 @@ input:focus-visible {
 .qr-flow {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 5px;
+  gap: 6px;
   margin: 13px 0 0;
   padding: 0;
   list-style: none;
   counter-reset: qr;
-  font-size: 11px;
+  font-size: 11.5px;
   line-height: 1.4;
-  color: var(--metal-ink);
+  color: var(--ink-soft);
 }
 .qr-flow li {
   counter-increment: qr;
   display: flex;
   align-items: center;
-  gap: 6px;
-  min-height: 28px;
-  padding: 3px 8px;
-  border: 1px solid var(--line-strong);
-  border-radius: 2px;
+  gap: 7px;
+  min-height: 30px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
   word-break: keep-all;
 }
 .qr-flow li::before {
   content: counter(qr);
   flex: 0 0 auto;
   font-family: var(--latin);
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1;
-  opacity: .8;
+  color: var(--accent);
 }
 
-.icard-block { margin-top: 44px; text-align: center; }
+.icard-block { margin-top: 46px; text-align: center; }
 .icard-block h3 {
   margin: 0;
   font-family: var(--display);
   font-weight: 500;
-  font-size: 20px;
+  font-size: 21px;
   letter-spacing: -.01em;
   color: var(--ink);
 }
@@ -1427,12 +1307,13 @@ input:focus-visible {
   display: inline-flex;
   margin: 18px auto 0;
   border: 1px solid var(--line-strong);
-  border-radius: 2px;
+  border-radius: 999px;
   overflow: hidden;
+  background: var(--card);
 }
 .icard-tabs button {
   min-height: 44px;
-  padding: 0 18px;
+  padding: 0 20px;
   font-family: var(--display);
   font-size: 13px;
   letter-spacing: .08em;
@@ -1447,27 +1328,26 @@ input:focus-visible {
 .icard-tabs button[aria-selected="true"] { color: var(--btn-ink); background: var(--btn-bg); }
 .icard-frame {
   margin: 18px auto 0;
-  width: min(100%, 290px);
-  padding: 7px;
+  width: min(100%, 300px);
+  padding: 6px;
   background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 3px;
+  border-radius: 18px;
   box-shadow: var(--shadow-card);
 }
-.icard-frame img { display: block; width: 100%; height: auto; border-radius: 2px; }
+.icard-frame img { display: block; width: 100%; height: auto; border-radius: 13px; }
 .icard-actions { display: flex; justify-content: center; margin: 16px auto 0; }
 .icard-save {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 46px;
-  padding: 0 22px;
+  min-height: 48px;
+  padding: 0 24px;
   font-family: var(--body);
-  font-size: 13px;
+  font-size: 13.5px;
   letter-spacing: .04em;
   color: var(--btn-ink);
   background: var(--btn-bg);
-  border-radius: 2px;
+  border-radius: 999px;
   text-decoration: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -1478,11 +1358,11 @@ input:focus-visible {
 /* 이 청첩장에 대하여 */
 .made-card {
   margin: 24px 0 0;
-  padding: 22px 17px;
+  padding: 24px 19px;
   text-align: left;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 3px;
+  border-radius: 18px;
 }
 .made-card p {
   margin: 0;
@@ -1494,7 +1374,7 @@ input:focus-visible {
 .made-card p + p { margin-top: 12px; }
 .made-card .made-lead {
   font-family: var(--display);
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.7;
   color: var(--ink);
 }
@@ -1521,7 +1401,7 @@ input:focus-visible {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: var(--metal);
+  background: var(--accent);
 }
 .made-list b { font-weight: 600; color: var(--ink); }
 
@@ -1532,7 +1412,7 @@ input:focus-visible {
   z-index: 120;
   display: flex;
   flex-direction: column;
-  background: rgba(10,8,6,.985);
+  background: rgba(10,9,8,.985);
   padding: calc(14px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom));
 }
 .lightbox[hidden] { display: none; }
@@ -1553,12 +1433,12 @@ input:focus-visible {
   color: #fff8ea;
   background: rgba(255,255,255,.08);
   border: 1px solid rgba(255,248,232,.24);
-  border-radius: 2px;
+  border-radius: 999px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 .lb-stage { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; margin: 10px 0; }
-.lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 2px; }
+.lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4px; }
 .lb-nav { display: flex; gap: 10px; }
 .lb-nav .lb-btn { flex: 1 1 0; }
 
@@ -1578,18 +1458,18 @@ body.revealed .hero { opacity: 1; transform: none; }
 .js .story.in, .js .chapter.in, .js .intro.in { opacity: 1; transform: none; }
 
 @media (min-width: 700px) {
-  .story h3, .chapter h2 { font-size: 25px; }
-  .hero h2 { font-size: 27px; }
-  .story-text { font-size: 15.5px; }
-  .gate .env-card h1 { font-size: 28px; }
-  .env { width: min(60vw, 340px); }
-  .grid { gap: 9px; }
+  .story h3, .chapter h2 { font-size: 27px; }
+  .hero h1 { font-size: 54px; }
+  .story-text { font-size: 16px; }
+  .env { width: min(46vw, 340px); }
+  .grid { gap: 8px; }
 }
 
-@media (max-width: 360px) {
-  .mood { gap: 3px; padding-left: 8px; padding-right: 8px; }
-  .mood button { font-size: 10.5px; gap: 3px; }
+@media (max-width: 370px) {
+  .mood { gap: 2px; padding-left: 8px; padding-right: 8px; }
+  .mood button { font-size: 11px; gap: 3px; }
   .mood .bgm-toggle { flex-basis: 42px; min-width: 42px; }
+  .gate-moods button { padding: 0 8px; font-size: 11px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1605,106 +1485,6 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
 .js .hero, .js .story, .js .chapter, .js .intro { opacity: 1 !important; transform: none !important; }</style></noscript>
 
 <svg class="defs" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="gMetal" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="534">
-      <stop offset="0" class="m1" stop-color="#f7e6bb"/>
-      <stop offset=".32" class="m2" stop-color="#cfa96a"/>
-      <stop offset=".55" class="m3" stop-color="#8a6a34"/>
-      <stop offset=".78" class="m2" stop-color="#cfa96a"/>
-      <stop offset="1" class="m1" stop-color="#f7e6bb"/>
-    </linearGradient>
-    <linearGradient id="gPearl" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="534">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset=".3" stop-color="#f3e8d6"/>
-      <stop offset=".52" stop-color="#fffdf8"/>
-      <stop offset=".74" stop-color="#e4d5bd"/>
-      <stop offset="1" stop-color="#fffdf8"/>
-    </linearGradient>
-    <radialGradient id="gCrystal" cx=".34" cy=".28" r=".82">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset=".42" stop-color="#f4fbff"/>
-      <stop offset=".72" stop-color="#dbe9f2"/>
-      <stop offset="1" stop-color="#b9c9d6"/>
-    </radialGradient>
-  </defs>
-
-  <symbol id="spark" viewBox="0 0 24 24">
-    <path d="M12 0l2.3 9.7L24 12l-9.7 2.3L12 24l-2.3-9.7L0 12l9.7-2.3z"/>
-  </symbol>
-
-  <symbol id="crest" viewBox="0 0 120 28">
-    <path d="M6 14h37M77 14h37" fill="none" stroke="var(--line-art)" stroke-width=".9"/>
-    <circle cx="49" cy="14" r="1.7" fill="url(#gPearl)" stroke="var(--line-art)" stroke-width=".4"/>
-    <circle cx="71" cy="14" r="1.7" fill="url(#gPearl)" stroke="var(--line-art)" stroke-width=".4"/>
-    <path d="M60 2.5l7.5 11.5L60 25.5 52.5 14z" fill="url(#gCrystal)" stroke="var(--line-art)" stroke-width=".8"/>
-    <path d="M60 9.5l3.4 4.5-3.4 4.5-3.4-4.5z" fill="url(#gMetal)"/>
-  </symbol>
-
-  <symbol id="pendant" viewBox="0 0 60 72">
-    <path d="M30 2v8" fill="none" stroke="var(--line-art)" stroke-width=".9"/>
-    <path d="M14 15Q22 4 30 9Q38 4 46 15" fill="none" stroke="var(--line-art)" stroke-width=".9"/>
-    <g fill="url(#gPearl)" stroke="var(--line-art)" stroke-width=".35">
-      <circle cx="30" cy="2.4" r="1.6"/>
-      <circle cx="30" cy="13" r="2.1"/>
-      <circle cx="30" cy="20" r="2.5"/>
-      <circle cx="14" cy="19" r="1.3"/>
-      <circle cx="14" cy="24.5" r="1.5"/>
-      <circle cx="46" cy="19" r="1.3"/>
-      <circle cx="46" cy="24.5" r="1.5"/>
-    </g>
-    <g fill="url(#gCrystal)" stroke="var(--line-art)" stroke-width=".6">
-      <path d="M30 25c2.6 4 2.6 9 0 13-2.6-4-2.6-9 0-13z"/>
-      <path d="M30 41c3.2 5 3.2 11 0 15-3.2-4-3.2-10 0-15z"/>
-      <path d="M14 28c1.9 3 1.9 6.6 0 9.6-1.9-3-1.9-6.6 0-9.6z"/>
-      <path d="M46 28c1.9 3 1.9 6.6 0 9.6-1.9-3-1.9-6.6 0-9.6z"/>
-    </g>
-  </symbol>
-
-  <symbol id="sprig" viewBox="0 0 120 14">
-    <path d="M4 7h40M76 7h40" fill="none" stroke="url(#gMetal)" stroke-width=".9"/>
-    <path d="M60 1.6l4.4 5.4-4.4 5.4-4.4-5.4z" fill="url(#gCrystal)" stroke="url(#gMetal)" stroke-width=".6"/>
-    <g fill="url(#gMetal)">
-      <circle cx="49" cy="7" r="1.2"/>
-      <circle cx="71" cy="7" r="1.2"/>
-    </g>
-  </symbol>
-
-  <symbol id="lace" viewBox="0 0 240 18">
-    <path d="M4 9q14 8 28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0" fill="none" stroke="url(#gMetal)" stroke-width=".7" opacity=".8"/>
-    <path d="M4 9q14 8 28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0" fill="none" stroke="url(#gPearl)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.1 6.6"/>
-    <circle cx="120" cy="4" r="1.8" fill="url(#gCrystal)" stroke="url(#gMetal)" stroke-width=".45"/>
-  </symbol>
-
-  <!-- 세로 사진과 영상에 두르는 아치. 비율 9:16, 사진 모서리와 같은 곡선 -->
-  <symbol id="archTall" viewBox="0 0 300 534">
-    <path d="M4 531V130.6A146 126 0 0 1 296 130.6V531" fill="none" stroke="url(#gMetal)" stroke-width="1.2"/>
-    <path d="M8 531V130.6A142 126 0 0 1 292 130.6V531" fill="none" stroke="url(#gPearl)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 11"/>
-    <path d="M8 531V130.6A142 126 0 0 1 292 130.6V531" fill="none" stroke="url(#gMetal)" stroke-width="1" stroke-linecap="round" stroke-dasharray="0.1 11" stroke-dashoffset="5.5"/>
-    <path d="M4 534h292" stroke="url(#gMetal)" stroke-width=".9"/>
-    <g fill="url(#gCrystal)" stroke="url(#gMetal)" stroke-width=".55">
-      <path d="M8 320l3.4 8-3.4 6-3.4-6z"/>
-      <path d="M292 320l3.4 8-3.4 6-3.4-6z"/>
-    </g>
-  </symbol>
-
-  <!-- 봉인된 초대장 뒤에 서는 큰 아치 -->
-  <symbol id="gateArch" viewBox="0 0 400 800">
-    <path d="M22 800V252a178 178 0 0 1 356 0v548" fill="none" stroke="url(#gMetal)" stroke-width="1.2" opacity=".9"/>
-    <path d="M32 800V253a168 168 0 0 1 336 0v547" fill="none" stroke="url(#gMetal)" stroke-width=".5" opacity=".55"/>
-    <path d="M27 800V252.5a173 173 0 0 1 346 0V800" fill="none" stroke="url(#gPearl)" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="0.1 12"/>
-    <path d="M27 800V252.5a173 173 0 0 1 346 0V800" fill="none" stroke="url(#gMetal)" stroke-width="1" stroke-linecap="round" stroke-dasharray="0.1 12" stroke-dashoffset="6"/>
-    <g fill="url(#gCrystal)" stroke="url(#gMetal)" stroke-width=".6">
-      <path d="M200 58l7 16-7 11-7-11z"/>
-      <path d="M27 470l4.5 10-4.5 7-4.5-7z"/>
-      <path d="M373 470l4.5 10-4.5 7-4.5-7z"/>
-    </g>
-    <path d="M27 268v74M373 268v74" fill="none" stroke="url(#gPearl)" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 7.4"/>
-    <g fill="url(#gCrystal)" stroke="url(#gMetal)" stroke-width=".55">
-      <path d="M27 340c3.4 4.6 3.4 10 0 15-3.4-5-3.4-10.4 0-15z"/>
-      <path d="M373 340c3.4 4.6 3.4 10 0 15-3.4-5-3.4-10.4 0-15z"/>
-    </g>
-  </symbol>
-
   <!-- 실시간 QR 아이콘 -->
   <symbol id="qrGlyph" viewBox="0 0 48 48">
     <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
@@ -1737,70 +1517,42 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
   </symbol>
 </svg>
 
-<div class="motes" id="motes" aria-hidden="true"></div>
 <div class="dust" id="dust" aria-hidden="true"></div>
 
-<!-- 봉인된 초대장: 봉투 + 왁스 씰 -->
+<!-- 봉인된 초대장: 실사 리넨 봉투 + 입체 봉랍 + 화이트 초대장 카드 -->
 <div class="gate" id="gate">
-  <svg class="gate-arch" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#gateArch"/></svg>
+  <img class="gate-bg" src="env/bg-linen.jpg" alt="" aria-hidden="true">
+  <div class="gate-shade" aria-hidden="true"></div>
   <div class="glow" aria-hidden="true"></div>
 
   <div class="env" id="env">
     <div class="env-lining" aria-hidden="true"></div>
 
-    <div class="env-card">
-      <svg class="crest" viewBox="0 0 120 28" aria-hidden="true"><use href="#crest"/></svg>
-      <p class="en">Our Story</p>
-      <h1><span class="name">박드리</span><span class="amp" aria-hidden="true">♥</span><span class="name">이윤균</span></h1>
-      <p class="names-en">Park Dora &amp; Yunkyun Lee</p>
-      <span class="rule" aria-hidden="true"></span>
-      <p class="date">2027년 5월 22일 토요일 낮 12시<span class="date-en">2027. 05. 22</span></p>
-      <p class="card-note">첫 만남부터 프로포즈까지<br>다섯 장면과 53초 영상으로 초대합니다</p>
+    <div class="env-card" aria-hidden="true">
+      <div class="env-photo"><img src="env/card-photo.jpg" alt="" width="960" height="720"></div>
+      <p class="env-script">You&rsquo;re Invited</p>
+      <p class="env-names">Dora &amp; Yunkyun</p>
     </div>
 
-    <div class="env-pocket">
-      <svg class="env-edge" viewBox="0 0 300 384" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M2 2 L150 102 L298 2" fill="none" stroke="url(#gMetal)" stroke-width="1.3"/>
-        <path d="M2 384 L62 320 M298 384 L238 320" fill="none" stroke="var(--line)" stroke-width=".8"/>
+    <div class="env-pocket" aria-hidden="true">
+      <svg class="env-edge" viewBox="0 0 300 384" preserveAspectRatio="none">
+        <path d="M0 0L150 102L300 0" fill="none" stroke="rgba(255,255,255,.82)" stroke-width="1.6"/>
+        <path d="M0 1.8L150 103.8L300 1.8" fill="none" stroke="rgba(70,50,25,.26)" stroke-width="1"/>
       </svg>
-      <div class="env-monogram" aria-hidden="true">
-        <span class="env-monogram-names">Dora &amp; Yunkyun</span>
-        <span class="env-monogram-date">2027. 05. 22</span>
-      </div>
     </div>
 
     <div class="env-flap" id="envFlap">
       <div class="flap-face front">
-        <svg class="flap-edge" viewBox="0 0 300 223" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M2 2 L150 219 L298 2" fill="none" stroke="url(#gMetal)" stroke-width="1.3"/>
+        <svg class="flap-edge" viewBox="0 0 300 230" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 0L150 230L300 0" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2"/>
+          <path d="M1.5 0L150 228.5L298.5 0" fill="none" stroke="rgba(70,50,25,.30)" stroke-width="1.4"/>
         </svg>
       </div>
-      <div class="flap-face back">
-        <svg class="flap-edge" viewBox="0 0 300 223" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M2 2 L150 219 L298 2" fill="none" stroke="url(#gMetal)" stroke-width="1"/>
-        </svg>
-      </div>
+      <div class="flap-face back"></div>
     </div>
 
     <button class="seal" id="sealBtn" type="button" aria-label="봉인을 눌러 초대장 열기">
-      <svg class="seal-beads" viewBox="0 0 120 120" aria-hidden="true">
-        <circle cx="60" cy="60" r="53" fill="none" stroke="url(#gMetal)" stroke-width=".7"/>
-        <g fill="url(#gCrystal)" stroke="url(#gMetal)" stroke-width=".45">
-          <circle cx="113" cy="60" r="3.2"/>
-          <circle cx="106" cy="34" r="2.5"/>
-          <circle cx="87" cy="15" r="3.2"/>
-          <circle cx="60" cy="7" r="2.5"/>
-          <circle cx="33" cy="15" r="3.2"/>
-          <circle cx="14" cy="34" r="2.5"/>
-          <circle cx="7" cy="60" r="3.2"/>
-          <circle cx="14" cy="86" r="2.5"/>
-          <circle cx="33" cy="105" r="3.2"/>
-          <circle cx="60" cy="113" r="2.5"/>
-          <circle cx="87" cy="105" r="3.2"/>
-          <circle cx="106" cy="86" r="2.5"/>
-        </g>
-      </svg>
-      <span class="seal-face"><span>D</span><span class="amp-sm">♥</span><span>Y</span></span>
+      <img src="env/seal.png" alt="" width="420" height="420">
     </button>
   </div>
 
@@ -1810,20 +1562,20 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
   </div>
 
   <div class="gate-moods" role="group" aria-label="초대장 색감">
-    <button type="button" data-mood="champagne" aria-pressed="true" aria-label="샴페인 펄 앤 골드"><i class="swatch c1" aria-hidden="true"></i>샴페인</button>
-    <button type="button" data-mood="navy" aria-pressed="false" aria-label="미드나잇 로얄 네이비"><i class="swatch c2" aria-hidden="true"></i>미드나잇</button>
-    <button type="button" data-mood="rose" aria-pressed="false" aria-label="더스티 로즈 앤 실버"><i class="swatch c3" aria-hidden="true"></i>더스티 로즈</button>
-    <button type="button" data-mood="emerald" aria-pressed="false" aria-label="에메랄드 포레스트"><i class="swatch c4" aria-hidden="true"></i>에메랄드</button>
+    <button type="button" data-mood="ivory" aria-pressed="true" aria-label="아이보리 리넨"><i class="swatch c2" aria-hidden="true"></i>아이보리</button>
+    <button type="button" data-mood="noir" aria-pressed="false" aria-label="느와르 블랙"><i class="swatch c3" aria-hidden="true"></i>느와르</button>
+    <button type="button" data-mood="blush" aria-pressed="false" aria-label="블러시 로즈"><i class="swatch c4" aria-hidden="true"></i>블러시</button>
+    <button type="button" data-mood="sage" aria-pressed="false" aria-label="세이지 그린"><i class="swatch c5" aria-hidden="true"></i>세이지</button>
   </div>
 </div>
 
 <div class="page" id="page">
 
   <nav class="mood" aria-label="초대장 색감과 배경음악">
-    <button type="button" data-mood="champagne" aria-pressed="true" aria-label="샴페인 펄 앤 골드"><i class="swatch c1" aria-hidden="true"></i>샴페인</button>
-    <button type="button" data-mood="navy" aria-pressed="false" aria-label="미드나잇 로얄 네이비"><i class="swatch c2" aria-hidden="true"></i>미드나잇</button>
-    <button type="button" data-mood="rose" aria-pressed="false" aria-label="더스티 로즈 앤 실버"><i class="swatch c3" aria-hidden="true"></i>더스티 로즈</button>
-    <button type="button" data-mood="emerald" aria-pressed="false" aria-label="에메랄드 포레스트"><i class="swatch c4" aria-hidden="true"></i>에메랄드</button>
+    <button type="button" data-mood="ivory" aria-pressed="true" aria-label="아이보리 리넨"><i class="swatch c2" aria-hidden="true"></i>아이보리</button>
+    <button type="button" data-mood="noir" aria-pressed="false" aria-label="느와르 블랙"><i class="swatch c3" aria-hidden="true"></i>느와르</button>
+    <button type="button" data-mood="blush" aria-pressed="false" aria-label="블러시 로즈"><i class="swatch c4" aria-hidden="true"></i>블러시</button>
+    <button type="button" data-mood="sage" aria-pressed="false" aria-label="세이지 그린"><i class="swatch c5" aria-hidden="true"></i>세이지</button>
     <button class="bgm-toggle" id="bgmToggle" type="button" aria-pressed="true" aria-label="배경음악 끄기">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M9 16.8V6.4l8-1.8V15"/>
@@ -1837,9 +1589,10 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
   </nav>
 
   <header class="hero">
-    <svg class="pendant" viewBox="0 0 60 72" aria-hidden="true"><use href="#pendant"/></svg>
-    <p class="prologue">프롤로그</p>
-    <h2><span class="small">Our Story</span>Dora &amp; Yunkyun</h2>
+    <p class="eyebrow">Invitation</p>
+    <h1>Dora <span class="amp">&amp;</span> Yunkyun</h1>
+    <p class="hero-kr">박드리 <span class="heart" aria-hidden="true">♥</span> 이윤균</p>
+    <p class="hero-date">2027. 05. 22 Saturday 12:00</p>
 
     <figure class="film">
       <div class="film-mat">
@@ -1848,7 +1601,6 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
           이 화면에서는 영상이 열리지 않습니다. 아래 사진으로 이어서 봐 주세요.
         </video>
         <button class="play" id="playBtn" type="button" aria-label="오프닝 영상 재생"></button>
-        <svg class="film-frame" viewBox="0 0 300 534" preserveAspectRatio="none" aria-hidden="true"><use href="#archTall"/></svg>
       </div>
     </figure>
     <p class="film-cap">오프닝 53초, 소리와 함께 보시면 좋습니다</p>
@@ -1866,12 +1618,8 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
   <article class="story">
     <p class="ch-num">첫째 장</p>
     <h3>친구가 이어 준 자리</h3>
-    <svg class="sprig" viewBox="0 0 120 24" aria-hidden="true"><use href="#sprig"/></svg>
     <figure class="plate">
-      <div class="plate-mat">
-        <img src="art/art1-first-meet.jpg" alt="카페 창가에서 마주 앉아 웃는 두 사람" width="900" height="1600" loading="lazy" decoding="async">
-        <svg class="plate-frame" viewBox="0 0 300 534" preserveAspectRatio="none" aria-hidden="true"><use href="#archTall"/></svg>
-      </div>
+      <img src="art/art1-first-meet.jpg" alt="카페 창가에서 마주 앉아 웃는 두 사람" width="756" height="1344" loading="lazy" decoding="async">
     </figure>
     <p class="story-text">
       친구가 자리 하나 마련해 줘서 처음 만났어요.
@@ -1882,12 +1630,8 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
   <article class="story">
     <p class="ch-num">둘째 장</p>
     <h3>수건으로 만든 양머리</h3>
-    <svg class="sprig" viewBox="0 0 120 24" aria-hidden="true"><use href="#sprig"/></svg>
     <figure class="plate">
-      <div class="plate-mat">
-        <img src="art/art2-jjimjilbang.jpg" alt="찜질방에서 양머리를 하고 식혜를 나눠 마시는 두 사람" width="900" height="1600" loading="lazy" decoding="async">
-        <svg class="plate-frame" viewBox="0 0 300 534" preserveAspectRatio="none" aria-hidden="true"><use href="#archTall"/></svg>
-      </div>
+      <img src="art/art2-jjimjilbang.jpg" alt="찜질방에서 양머리를 하고 식혜를 나눠 마시는 두 사람" width="756" height="1344" loading="lazy" decoding="async">
     </figure>
     <p class="story-text">
       우리 데이트 코스는 찜질방이었어요.
@@ -1898,12 +1642,8 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
   <article class="story">
     <p class="ch-num">셋째 장</p>
     <h3>바다 위에서 보낸 계절</h3>
-    <svg class="sprig" viewBox="0 0 120 24" aria-hidden="true"><use href="#sprig"/></svg>
     <figure class="plate">
-      <div class="plate-mat">
-        <img src="art/art3-fishing.jpg" alt="배 위에서 나란히 낚싯대를 들고 웃는 두 사람" width="900" height="1600" loading="lazy" decoding="async">
-        <svg class="plate-frame" viewBox="0 0 300 534" preserveAspectRatio="none" aria-hidden="true"><use href="#archTall"/></svg>
-      </div>
+      <img src="art/art3-fishing.jpg" alt="배 위에서 나란히 낚싯대를 들고 웃는 두 사람" width="756" height="1344" loading="lazy" decoding="async">
     </figure>
     <p class="story-text">
       주말이면 낚싯대 두 개만 챙겨 바다로 나갔습니다. 빈손으로 돌아오는 날도 많았지만, 배 위에서 나눈 웃음만큼은 늘 넉넉했습니다.
@@ -1913,12 +1653,8 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
   <article class="story">
     <p class="ch-num">넷째 장</p>
     <h3>서로 몰래 준비한 선물</h3>
-    <svg class="sprig" viewBox="0 0 120 24" aria-hidden="true"><use href="#sprig"/></svg>
     <figure class="plate">
-      <div class="plate-mat">
-        <img src="art/art4-knitting.jpg" alt="밤에 소파에 앉아 목도리를 뜨는 신부" width="900" height="1600" loading="lazy" decoding="async">
-        <svg class="plate-frame" viewBox="0 0 300 534" preserveAspectRatio="none" aria-hidden="true"><use href="#archTall"/></svg>
-      </div>
+      <img src="art/art4-knitting.jpg" alt="밤에 소파에 앉아 목도리를 뜨는 신부" width="756" height="1344" loading="lazy" decoding="async">
     </figure>
     <p class="story-text">
       드리는 몰래 한 코씩 목도리를 뜨고,
@@ -1931,12 +1667,8 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
   <article class="story">
     <p class="ch-num">다섯째 장</p>
     <h3>문이 열리다</h3>
-    <svg class="sprig" viewBox="0 0 120 24" aria-hidden="true"><use href="#sprig"/></svg>
     <figure class="plate">
-      <div class="plate-mat">
-        <img src="art/art5-doors.jpg" alt="장미로 감긴 흰 아치 문이 빛을 내며 열려 있는 그림" width="900" height="1600" loading="lazy" decoding="async">
-        <svg class="plate-frame" viewBox="0 0 300 534" preserveAspectRatio="none" aria-hidden="true"><use href="#archTall"/></svg>
-      </div>
+      <img src="art/art5-doors.jpg" alt="장미로 감긴 흰 아치 문이 빛을 내며 열려 있는 그림" width="756" height="1344" loading="lazy" decoding="async">
     </figure>
     <p class="story-text">
       이제 같이 걸어갈 문을 엽니다.
@@ -1946,7 +1678,6 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
   <section class="chapter" id="gallery">
     <p class="ch-num">여섯째 장</p>
     <h2>우리의 오늘</h2>
-    <svg class="sprig" viewBox="0 0 120 24" aria-hidden="true"><use href="#sprig"/></svg>
     <p class="lead">그 시간들이 모여, 마침내 한 장의 사진이 되었습니다.</p>
 
     <div class="grid">
@@ -1965,45 +1696,43 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
   <section class="chapter" id="invite">
     <p class="ch-num">일곱째 장</p>
     <h2>초대</h2>
-    <svg class="sprig" viewBox="0 0 120 24" aria-hidden="true"><use href="#sprig"/></svg>
-    <p class="lead" style="margin-top:18px">
+    <p class="lead" style="margin-top:20px">
       오래 웃고 잘 살겠습니다.<br>
       바쁘시겠지만 오셔서 축하해 주시면 정말 기쁠 것 같아요.
     </p>
 
-    <div class="names" style="display:flex;align-items:stretch;justify-content:center;margin:30px 0 0">
-      <div style="flex:1 1 0;min-width:0;padding:4px 6px;text-align:center">
-        <span style="display:block;font-family:var(--display);font-size:11.5px;letter-spacing:.28em;text-indent:.28em;color:var(--metal-ink);margin-bottom:6px">신부</span>
-        <span style="display:block;font-family:var(--display);font-size:21px;letter-spacing:.02em">박드리</span>
-        <span style="display:block;margin-top:4px;font-family:var(--latin);font-size:9.5px;letter-spacing:.22em;color:var(--ink-faint)">PARK DORA</span>
+    <div class="couple-names">
+      <div>
+        <span class="role">신부</span>
+        <span class="nm">박드리</span>
+        <span class="rom">PARK DORA</span>
       </div>
-      <div style="flex:0 0 1px;background:var(--line);margin:6px 0"></div>
-      <div style="flex:1 1 0;min-width:0;padding:4px 6px;text-align:center">
-        <span style="display:block;font-family:var(--display);font-size:11.5px;letter-spacing:.28em;text-indent:.28em;color:var(--metal-ink);margin-bottom:6px">신랑</span>
-        <span style="display:block;font-family:var(--display);font-size:21px;letter-spacing:.02em">이윤균</span>
-        <span style="display:block;margin-top:4px;font-family:var(--latin);font-size:9.5px;letter-spacing:.22em;color:var(--ink-faint)">YUNKYUN LEE</span>
+      <div>
+        <span class="role">신랑</span>
+        <span class="nm">이윤균</span>
+        <span class="rom">YUNKYUN LEE</span>
       </div>
     </div>
 
-    <ul class="clock" aria-label="예식까지 남은 시간" style="display:flex;justify-content:center;gap:6px;margin:26px 0 0;padding:0;list-style:none">
-      <li style="flex:1 1 0;max-width:76px;text-align:center;padding:9px 2px 7px;border:1px solid var(--line);border-radius:2px">
-        <b id="cdD" style="display:block;font-family:var(--latin);font-size:21px;font-weight:400;line-height:1.15;font-variant-numeric:tabular-nums">155</b>
-        <span style="display:block;font-size:10.5px;letter-spacing:.14em;color:var(--ink-faint)">일</span>
+    <ul class="clock" aria-label="예식까지 남은 시간">
+      <li>
+        <b id="cdD">155</b>
+        <span>일</span>
       </li>
-      <li style="flex:1 1 0;max-width:76px;text-align:center;padding:9px 2px 7px;border:1px solid var(--line);border-radius:2px">
-        <b id="cdH" style="display:block;font-family:var(--latin);font-size:21px;font-weight:400;line-height:1.15;font-variant-numeric:tabular-nums">03</b>
-        <span style="display:block;font-size:10.5px;letter-spacing:.14em;color:var(--ink-faint)">시간</span>
+      <li>
+        <b id="cdH">03</b>
+        <span>시간</span>
       </li>
-      <li style="flex:1 1 0;max-width:76px;text-align:center;padding:9px 2px 7px;border:1px solid var(--line);border-radius:2px">
-        <b id="cdM" style="display:block;font-family:var(--latin);font-size:21px;font-weight:400;line-height:1.15;font-variant-numeric:tabular-nums">12</b>
-        <span style="display:block;font-size:10.5px;letter-spacing:.14em;color:var(--ink-faint)">분</span>
+      <li>
+        <b id="cdM">12</b>
+        <span>분</span>
       </li>
-      <li style="flex:1 1 0;max-width:76px;text-align:center;padding:9px 2px 7px;border:1px solid var(--line);border-radius:2px">
-        <b id="cdS" style="display:block;font-family:var(--latin);font-size:21px;font-weight:400;line-height:1.15;font-variant-numeric:tabular-nums">44</b>
-        <span style="display:block;font-size:10.5px;letter-spacing:.14em;color:var(--ink-faint)">초</span>
+      <li>
+        <b id="cdS">44</b>
+        <span>초</span>
       </li>
     </ul>
-    <p id="countNote" style="margin:12px 0 0;text-align:center;font-size:12.5px;color:var(--ink-faint)">2027년 5월 22일 토요일 낮 12시</p>
+    <p id="countNote" class="count-note">2027년 5월 22일 토요일 낮 12시</p>
 
     <dl class="facts">
       <div>
@@ -2018,31 +1747,31 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
 
     <figure class="map" aria-label="예식장 약도">
       <svg viewBox="0 0 320 200" role="img" aria-label="○○역에서 웨딩홀까지 도보 5분 약도">
-        <g stroke="var(--line)" stroke-width="9" opacity=".5">
+        <g stroke="var(--line)" stroke-width="9" opacity=".6">
           <path d="M0 70h320M0 146h320M112 0v200M204 0v200"/>
         </g>
-        <g fill="var(--metal-soft)" stroke="var(--line)" stroke-width=".7">
-          <rect x="14" y="14" width="84" height="44" rx="1"/>
-          <rect x="126" y="14" width="64" height="44" rx="1"/>
-          <rect x="218" y="14" width="88" height="44" rx="1"/>
-          <rect x="14" y="84" width="84" height="50" rx="1"/>
-          <rect x="126" y="84" width="64" height="50" rx="1"/>
-          <rect x="218" y="84" width="88" height="50" rx="1"/>
-          <rect x="14" y="160" width="84" height="30" rx="1"/>
-          <rect x="126" y="160" width="64" height="30" rx="1"/>
-          <rect x="218" y="160" width="88" height="30" rx="1"/>
+        <g fill="var(--accent-soft)" stroke="var(--line)" stroke-width=".7">
+          <rect x="14" y="14" width="84" height="44" rx="3"/>
+          <rect x="126" y="14" width="64" height="44" rx="3"/>
+          <rect x="218" y="14" width="88" height="44" rx="3"/>
+          <rect x="14" y="84" width="84" height="50" rx="3"/>
+          <rect x="126" y="84" width="64" height="50" rx="3"/>
+          <rect x="218" y="84" width="88" height="50" rx="3"/>
+          <rect x="14" y="160" width="84" height="30" rx="3"/>
+          <rect x="126" y="160" width="64" height="30" rx="3"/>
+          <rect x="218" y="160" width="88" height="30" rx="3"/>
         </g>
         <g fill="var(--ink-faint)" font-size="7.5" font-family="Pretendard Variable, Pretendard, sans-serif" letter-spacing="1.4">
           <text x="208" y="143">강남대로</text>
         </g>
-        <path d="M44 144c16-6 34-14 52-20 22-7 44-10 60-14" fill="none" stroke="var(--metal-deep)" stroke-width="1" stroke-dasharray="3 4" stroke-linecap="round" opacity=".9"/>
+        <path d="M44 144c16-6 34-14 52-20 22-7 44-10 60-14" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="3 4" stroke-linecap="round" opacity=".9"/>
         <g>
-          <circle cx="38" cy="146" r="6.5" fill="var(--ground)" stroke="var(--metal-deep)" stroke-width="1.2"/>
-          <circle cx="38" cy="146" r="2" fill="var(--metal-deep)"/>
+          <circle cx="38" cy="146" r="6.5" fill="var(--ground)" stroke="var(--accent)" stroke-width="1.4"/>
+          <circle cx="38" cy="146" r="2" fill="var(--accent)"/>
           <text x="50" y="148.5" fill="var(--ink-faint)" font-size="7.5" font-family="Pretendard Variable, Pretendard, sans-serif">○○역 3번 출구</text>
         </g>
         <g>
-          <path d="M158 78c6.9 0 12.5 5.6 12.5 12.5 0 9-12.5 21.5-12.5 21.5S145.5 99.5 145.5 90.5c0-6.9 5.6-12.5 12.5-12.5z" fill="var(--metal-deep)"/>
+          <path d="M158 78c6.9 0 12.5 5.6 12.5 12.5 0 9-12.5 21.5-12.5 21.5S145.5 99.5 145.5 90.5c0-6.9 5.6-12.5 12.5-12.5z" fill="var(--accent)"/>
           <circle cx="158" cy="90" r="4.2" fill="var(--ground)"/>
           <text x="158" y="127" text-anchor="middle" fill="var(--ink)" font-size="9" font-weight="600" font-family="Pretendard Variable, Pretendard, sans-serif">○○○웨딩홀</text>
         </g>
@@ -2059,7 +1788,6 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
   <section class="chapter" id="wishes">
     <p class="ch-num">여덟째 장</p>
     <h2>마음 전하실 곳</h2>
-    <svg class="sprig" viewBox="0 0 120 24" aria-hidden="true"><use href="#sprig"/></svg>
     <p class="lead">멀리서 마음만 보내 주셔도 충분히 감사합니다. 계좌를 남겨 두었습니다.</p>
 
     <details class="acc" open>
@@ -2081,8 +1809,7 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
     </details>
     <p class="hint">복사가 되지 않으면 계좌번호를 길게 눌러 주세요</p>
 
-    <h2 style="margin-top:44px">축하의 말</h2>
-    <svg class="sprig" viewBox="0 0 120 24" aria-hidden="true"><use href="#sprig"/></svg>
+    <h2 style="margin-top:48px">축하의 말</h2>
     <p class="lead">짧은 한마디도 두 사람에게 오래 남습니다</p>
 
     <form class="gb-form" id="gbForm" novalidate>
@@ -2103,7 +1830,6 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
   <section class="chapter" id="guide">
     <p class="ch-num">아홉째 장</p>
     <h2>청첩장 안내</h2>
-    <svg class="sprig" viewBox="0 0 120 24" aria-hidden="true"><use href="#sprig"/></svg>
 
     <div class="guide">
       <div class="qr-note">
@@ -2144,7 +1870,6 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
   <section class="chapter" id="made">
     <p class="ch-num">열째 장</p>
     <h2>이 청첩장에 대하여</h2>
-    <svg class="sprig" viewBox="0 0 120 24" aria-hidden="true"><use href="#sprig"/></svg>
 
     <div class="made-card">
       <p class="made-lead">누구나 받는 꽃 정원 템플릿이 아닙니다.</p>
@@ -2160,10 +1885,7 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
   </section>
 
   <footer class="brand">
-    <span class="badge">
-      <svg viewBox="0 0 120 24" aria-hidden="true"><use href="#sprig"/></svg>
-      은또 아틀리에
-    </span>
+    <span class="badge">은또 아틀리에</span>
     <p class="latin" lang="en">ENTTO ATELIER</p>
     <p class="note">
       샘플로 만든 청첩장입니다. 이름과 날짜, 장소, 계좌는 제작할 때 고객님 정보로 바뀝니다.<br>
@@ -2212,22 +1934,7 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
   moodButtons.forEach(function (b) {
     b.addEventListener('click', function () { setMood(b.getAttribute('data-mood')); });
   });
-  setMood(root.getAttribute('data-theme') || 'champagne');
-
-  /* 떠다니는 빛망울 */
-  var motes = document.getElementById('motes');
-  if (motes && !reduce) {
-    for (var i = 0; i < 18; i++) {
-      var m = document.createElement('i');
-      m.style.left = (Math.random() * 100).toFixed(2) + '%';
-      m.style.setProperty('--sz', (1.8 + Math.random() * 2.6).toFixed(1) + 'px');
-      m.style.setProperty('--op', (0.2 + Math.random() * 0.45).toFixed(2));
-      m.style.setProperty('--sway', (Math.random() * 46 - 23).toFixed(0) + 'px');
-      m.style.animationDelay = (-Math.random() * 22).toFixed(1) + 's';
-      m.style.animationDuration = (16 + Math.random() * 18).toFixed(1) + 's';
-      motes.appendChild(m);
-    }
-  }
+  setMood(root.getAttribute('data-theme') || 'ivory');
 
   /* 배경음악 */
   var bgm = document.getElementById('bgm');
@@ -2313,12 +2020,13 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
   function applyP(p) {
     progress = Math.max(0, Math.min(1, p));
     gate.style.setProperty('--p', progress.toFixed(4));
-    var lift = Math.min(1, progress / 0.85);
+    /* 카드는 덮개가 들리기 시작한 뒤(0.12)부터 올라와 0.85에서 다 나온다 */
+    var lift = Math.max(0, Math.min(1, (progress - 0.12) / 0.73));
     lift = lift * lift * (3 - 2 * lift);
     gate.style.setProperty('--lift', lift.toFixed(4));
     var s = Math.max(0, Math.min(1, (progress - 0.3) / 0.62));
     s = s * s * (3 - 2 * s);
-    var h = env ? env.offsetHeight : 389;
+    var h = env ? env.offsetHeight : 394;
     gate.style.setProperty('--slide', (s * h * 0.36).toFixed(1) + 'px');
     gate.classList.toggle('flap-back', progress > 0.5);
     if (gateHint) { gateHint.style.opacity = String(Math.max(0, 1 - progress * 5)); }
@@ -2734,15 +2442,30 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
   var icardKind = 'parents';
 
   var CARD_PALETTES = {
-    champagne: { bg1: '#fbf3e4', bg2: '#dcc29c', paper: '#fffbf3', ink: '#30251a', soft: '#6b5a46', faint: '#8d7c66', metal: '#cfa96a', deep: '#8a6a34', line: 'rgba(122,94,44,.34)', wax: '#8a2739' },
-    navy: { bg1: '#22305a', bg2: '#070b18', paper: '#141f40', ink: '#f4eee0', soft: '#b7b09e', faint: '#948d7c', metal: '#d9b878', deep: '#a2813f', line: 'rgba(226,198,140,.36)', wax: '#6d1a2a' },
-    rose: { bg1: '#fbf4f2', bg2: '#cdb6b4', paper: '#fffbfa', ink: '#392b2b', soft: '#6e5c5c', faint: '#8d7a7a', metal: '#b6b9ba', deep: '#7c8083', line: 'rgba(112,92,92,.36)', wax: '#7a444c' },
-    emerald: { bg1: '#184438', bg2: '#051612', paper: '#0e2c25', ink: '#f1eee2', soft: '#aab8a9', faint: '#8a9a8b', metal: '#c9ad74', deep: '#93783f', line: 'rgba(198,172,116,.36)', wax: '#5e1c22' }
+    ivory: { bg: '#f3efe7', paper: '#fffdfa', ink: '#17140f', soft: '#57504a', faint: '#8c8578', accent: '#8d2f3e', line: 'rgba(23,20,15,.16)' },
+    noir: { bg: '#0d0c0b', paper: '#171614', ink: '#f4f0e8', soft: '#b9b2a6', faint: '#8d867a', accent: '#d8b28a', line: 'rgba(244,240,232,.20)' },
+    blush: { bg: '#f5ece9', paper: '#fffaf8', ink: '#231d1c', soft: '#6a5b58', faint: '#9b8883', accent: '#a5525f', line: 'rgba(35,29,28,.16)' },
+    sage: { bg: '#0f1d17', paper: '#16261e', ink: '#eef0e6', soft: '#aab7a9', faint: '#7f8e82', accent: '#b9c7a8', line: 'rgba(238,240,230,.20)' }
   };
 
-  var CARD_SERIF = '"Gowun Batang", "Hahmlet", "Noto Serif KR", "AppleMyungjo", "Batang", "바탕", serif';
-  var CARD_LATIN = '"Cormorant Garamond", "Bodoni Moda", "Hahmlet", "Georgia", "Times New Roman", serif';
-  var CARD_SANS = '"Pretendard Variable", "Pretendard", "Hahmlet", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+  var CARD_SERIF = '"Hahmlet", "Gowun Batang", "Noto Serif KR", "AppleMyungjo", "Batang", serif';
+  var CARD_LATIN = '"Bodoni Moda", "Cormorant Garamond", Georgia, "Times New Roman", serif';
+  var CARD_SANS = '"Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+  var CARD_SCRIPT = '"Great Vibes", cursive';
+
+  var cardPhoto = new Image();
+  cardPhoto.onload = function () { renderInviteCard(); };
+  cardPhoto.src = 'env/card-photo.jpg';
+
+  function cardRoundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
 
   function cardSpaced(ctx, text, cx, y, gap) {
     var widths = [];
@@ -2761,17 +2484,6 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
     }
   }
 
-  function cardDiamond(ctx, x, y, r, fill, stroke) {
-    ctx.beginPath();
-    ctx.moveTo(x, y - r);
-    ctx.lineTo(x + r * 0.72, y);
-    ctx.lineTo(x, y + r);
-    ctx.lineTo(x - r * 0.72, y);
-    ctx.closePath();
-    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-    if (stroke) { ctx.strokeStyle = stroke; ctx.stroke(); }
-  }
-
   function cardHeart(ctx, cx, cy, s, color) {
     ctx.save();
     ctx.translate(cx, cy);
@@ -2786,129 +2498,124 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
     ctx.restore();
   }
 
-  function cardCrest(ctx, cx, y, pal) {
+  function cardPhotoCover(ctx, img, x, y, w, h, r) {
+    var ir = img.naturalWidth / img.naturalHeight;
+    var tr = w / h;
+    var sw, sh, sx, sy;
+    if (ir > tr) {
+      sh = img.naturalHeight;
+      sw = sh * tr;
+      sx = (img.naturalWidth - sw) / 2;
+      sy = 0;
+    } else {
+      sw = img.naturalWidth;
+      sh = sw / tr;
+      sx = 0;
+      sy = (img.naturalHeight - sh) * 0.42;
+    }
     ctx.save();
-    ctx.strokeStyle = pal.metal;
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.moveTo(cx - 160, y); ctx.lineTo(cx - 32, y);
-    ctx.moveTo(cx + 32, y); ctx.lineTo(cx + 160, y);
-    ctx.stroke();
-    cardDiamond(ctx, cx, y, 18, null, pal.metal);
-    cardDiamond(ctx, cx, y, 8, pal.metal, null);
-    ctx.fillStyle = pal.metal;
-    ctx.beginPath();
-    ctx.arc(cx - 25, y, 3.5, 0, Math.PI * 2);
-    ctx.arc(cx + 25, y, 3.5, 0, Math.PI * 2);
-    ctx.fill();
+    cardRoundRect(ctx, x, y, w, h, r);
+    ctx.clip();
+    ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
     ctx.restore();
   }
 
-  function drawInviteCard(kind) {
+  function drawInviteCard(kind, withPhoto) {
     var ctx = icardCanvas.getContext('2d');
-    var pal = CARD_PALETTES[root.getAttribute('data-theme')] || CARD_PALETTES.champagne;
+    var pal = CARD_PALETTES[root.getAttribute('data-theme')] || CARD_PALETTES.ivory;
     var W = 1080, H = 1350, cx = W / 2;
 
-    var bg = ctx.createLinearGradient(0, 0, W * 0.35, H);
-    bg.addColorStop(0, pal.bg1);
-    bg.addColorStop(1, pal.bg2);
-    ctx.fillStyle = bg;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = pal.bg;
     ctx.fillRect(0, 0, W, H);
 
-    var glow = ctx.createRadialGradient(cx, H * 0.08, 20, cx, H * 0.08, H * 0.72);
-    glow.addColorStop(0, 'rgba(255,252,240,.22)');
-    glow.addColorStop(1, 'rgba(255,252,240,0)');
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, W, H);
-
-    var m = 52;
+    /* 흰 초대장 종이 */
+    var M = 40;
     ctx.fillStyle = pal.paper;
-    ctx.fillRect(m, m, W - m * 2, H - m * 2);
-    ctx.strokeStyle = pal.metal;
-    ctx.lineWidth = 3;
-    ctx.strokeRect(m, m, W - m * 2, H - m * 2);
+    cardRoundRect(ctx, M, M, W - M * 2, H - M * 2, 26);
+    ctx.fill();
     ctx.strokeStyle = pal.line;
-    ctx.lineWidth = 2;
-    ctx.strokeRect(m + 18, m + 18, W - (m + 18) * 2, H - (m + 18) * 2);
+    ctx.lineWidth = 1.5;
+    cardRoundRect(ctx, M + 0.75, M + 0.75, W - M * 2 - 1.5, H - M * 2 - 1.5, 25);
+    ctx.stroke();
 
-    [[m + 18, m + 18], [W - m - 18, m + 18], [m + 18, H - m - 18], [W - m - 18, H - m - 18]].forEach(function (p) {
-      cardDiamond(ctx, p[0], p[1], 13, pal.paper, pal.metal);
-      cardDiamond(ctx, p[0], p[1], 5, pal.metal, null);
-    });
+    /* 대표 화보 */
+    var px = 86, py = 86, pw = W - px * 2, ph = 580;
+    if (withPhoto !== false && cardPhoto.complete && cardPhoto.naturalWidth) {
+      cardPhotoCover(ctx, cardPhoto, px, py, pw, ph, 12);
+    } else {
+      ctx.fillStyle = pal.bg;
+      cardRoundRect(ctx, px, py, pw, ph, 12);
+      ctx.fill();
+    }
 
+    var y0 = py + ph; /* 666 */
+    ctx.textAlign = 'center';
     ctx.textBaseline = 'alphabetic';
-    cardCrest(ctx, cx, 150, pal);
 
-    ctx.fillStyle = pal.deep;
-    ctx.font = '600 24px ' + CARD_LATIN;
-    cardSpaced(ctx, 'WEDDING INVITATION', cx, 212, 9);
+    /* You're Invited */
+    ctx.fillStyle = pal.ink;
+    ctx.font = '400 118px ' + CARD_SCRIPT;
+    ctx.fillText('You\u2019re Invited', cx, y0 + 112);
+
+    /* INVITATION */
+    ctx.fillStyle = pal.accent;
+    ctx.font = '600 21px ' + CARD_LATIN;
+    cardSpaced(ctx, 'INVITATION', cx, y0 + 176, 12);
+    ctx.textAlign = 'center';
+
+    /* 초대 문구 */
+    ctx.fillStyle = pal.ink;
+    ctx.font = '500 40px ' + CARD_SERIF;
+    ctx.fillText(kind === 'parents' ? '저희 두 사람이 결혼합니다.' : '같이 와서 축하해 주시면 좋겠습니다.', cx, y0 + 240);
 
     if (kind === 'parents') {
       ctx.fillStyle = pal.soft;
-      ctx.font = '400 30px ' + CARD_SERIF;
-      ctx.textAlign = 'center';
-      ctx.fillText('박○○, 김○○의 딸', cx, 318);
-      ctx.fillText('이○○, 정○○의 아들', cx, 362);
+      ctx.font = '400 29px ' + CARD_SERIF;
+      ctx.fillText('박○○, 김○○의 딸', cx, y0 + 290);
+      ctx.fillText('이○○, 정○○의 아들', cx, y0 + 326);
     }
 
-    var nameY = kind === 'parents' ? 510 : 470;
+    /* 두 사람 이름 */
+    var nameY = kind === 'parents' ? y0 + 398 : y0 + 330;
     ctx.fillStyle = pal.ink;
-    ctx.font = '700 92px ' + CARD_SERIF;
+    ctx.font = '600 60px ' + CARD_SERIF;
     var bride = '박드리', groom = '이윤균';
     var wB = ctx.measureText(bride).width;
     var wG = ctx.measureText(groom).width;
-    var gapHeart = 104;
+    var gapHeart = 84;
     var startX = cx - (wB + gapHeart + wG) / 2;
     ctx.textAlign = 'left';
     ctx.fillText(bride, startX, nameY);
     ctx.fillText(groom, startX + wB + gapHeart, nameY);
-    cardHeart(ctx, cx, nameY - 34, 44, pal.wax);
-
-    ctx.fillStyle = pal.deep;
-    ctx.font = '500 24px ' + CARD_LATIN;
-    cardSpaced(ctx, 'PARK DORA & YUNKYUN LEE', cx, nameY + 52, 5);
-
-    ctx.save();
-    ctx.strokeStyle = pal.metal;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(cx - 96, nameY + 104);
-    ctx.lineTo(cx + 96, nameY + 104);
-    ctx.stroke();
-    cardDiamond(ctx, cx, nameY + 104, 11, pal.paper, pal.metal);
-    ctx.restore();
+    cardHeart(ctx, cx + 2, nameY - 21, 29, pal.accent);
 
     ctx.textAlign = 'center';
-    ctx.fillStyle = pal.ink;
-    ctx.font = '400 40px ' + CARD_SERIF;
-    ctx.fillText(kind === 'parents' ? '저희 두 사람이 결혼합니다.' : '같이 와서 축하해 주시면 좋겠습니다.', cx, nameY + 190);
-    ctx.fillStyle = pal.soft;
-    ctx.font = '400 32px ' + CARD_SERIF;
-    ctx.fillText(kind === 'parents' ? '오셔서 자리를 빛내 주시면 감사하겠습니다.' : '편하게 오세요.', cx, nameY + 244);
 
-    var dateY = kind === 'parents' ? 900 : 872;
+    /* 날짜 */
+    var dateY = kind === 'parents' ? y0 + 460 : y0 + 398;
     ctx.fillStyle = pal.ink;
-    ctx.font = '500 76px ' + CARD_LATIN;
-    ctx.fillText('2027. 05. 22', cx, dateY);
-    ctx.fillStyle = pal.deep;
-    ctx.font = '400 34px ' + CARD_SERIF;
-    ctx.fillText('토요일 낮 12시', cx, dateY + 58);
+    ctx.font = '500 46px ' + CARD_LATIN;
+    ctx.fillText('2027. 05. 22  SATURDAY 12:00', cx, dateY);
 
-    var venueY = dateY + 178;
+    /* 장소 */
+    var venueY = dateY + 56;
     ctx.fillStyle = pal.ink;
-    ctx.font = '400 38px ' + CARD_SERIF;
+    ctx.font = '500 32px ' + CARD_SERIF;
     ctx.fillText('○○○웨딩홀 3층 그랜드홀', cx, venueY);
     ctx.fillStyle = pal.faint;
-    ctx.font = '400 28px ' + CARD_SANS;
-    ctx.fillText('서울 강남구 ○○○로 00', cx, venueY + 48);
+    ctx.font = '400 25px ' + CARD_SANS;
+    ctx.fillText('서울 강남구 ○○○로 00', cx, venueY + 36);
 
+    /* 안내 한 줄 */
     ctx.fillStyle = pal.faint;
-    ctx.font = '400 26px ' + CARD_SANS;
-    ctx.fillText(kind === 'parents' ? '모바일 청첩장은 종이 청첩장의 QR로 여실 수 있습니다.' : '자세한 약도와 모바일 청첩장은 따로 보내 드립니다.', cx, venueY + 126);
+    ctx.font = '400 24px ' + CARD_SANS;
+    ctx.fillText(kind === 'parents' ? '모바일 청첩장은 종이 청첩장의 QR로 여실 수 있습니다.' : '자세한 약도와 모바일 청첩장은 따로 보내 드립니다.', cx, venueY + 82);
 
-    ctx.fillStyle = pal.deep;
-    ctx.font = '600 20px ' + CARD_LATIN;
-    cardSpaced(ctx, 'ENTTO ATELIER', cx, 1260, 7);
+    /* 서명 */
+    ctx.fillStyle = pal.accent;
+    ctx.font = '600 18px ' + CARD_LATIN;
+    cardSpaced(ctx, 'ENTTO ATELIER', cx, 1296, 8);
 
     return icardCanvas;
   }
@@ -2916,7 +2623,7 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
   function renderInviteCard() {
     if (!icardImg) { return; }
     try {
-      var c = drawInviteCard(icardKind);
+      var c = drawInviteCard(icardKind, true);
       var url = c.toDataURL('image/png');
       icardImg.src = url;
       icardImg.alt = (icardKind === 'parents' ? '혼주용' : '직장 단톡방용') + ' 한 장 이미지 초대장 미리보기';
@@ -2924,7 +2631,17 @@ html.gate-open, html.gate-open body { overflow: visible !important; }
         icardSave.setAttribute('href', url);
         icardSave.setAttribute('download', 'entto-invitation-' + icardKind + '.png');
       }
-    } catch (e) {}
+    } catch (e) {
+      try {
+        var c2 = drawInviteCard(icardKind, false);
+        var url2 = c2.toDataURL('image/png');
+        icardImg.src = url2;
+        if (icardSave) {
+          icardSave.setAttribute('href', url2);
+          icardSave.setAttribute('download', 'entto-invitation-' + icardKind + '.png');
+        }
+      } catch (e2) {}
+    }
   }
 
   icardTabs.forEach(function (btn) {
