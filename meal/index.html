@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:,">
+<title>오늘의 식단 기록 | 앤피트</title>
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F3F4F6;
+    --fill-strong: #E7E9ED;
+    --text: #111214;
+    --quiet: #636872;
+    --faint: #9AA0A8;
+    --line: rgba(17, 18, 20, .08);
+    --line-strong: rgba(17, 18, 20, .16);
+    --accent: #1F7A4D;
+    --accent-soft: #E7F4EC;
+    --accent-text: #14603B;
+    --water: #3B8AD9;
+    --water-soft: #E6F1FB;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    --kakao: #FEE500;
+    --kakao-text: #191919;
+    --toast-bg: #111214;
+    --toast-fg: #FFFFFF;
+    --ring: rgba(31, 122, 77, .28);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgba(255, 255, 255, .07);
+      --fill-strong: rgba(255, 255, 255, .14);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --line: rgba(255, 255, 255, .08);
+      --line-strong: rgba(255, 255, 255, .18);
+      --accent: #5FCB91;
+      --accent-soft: rgba(95, 203, 145, .16);
+      --accent-text: #8FE0B2;
+      --water: #5AA5EE;
+      --water-soft: rgba(90, 165, 238, .16);
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --kakao: #FEE500;
+      --kakao-text: #191919;
+      --toast-bg: #F4F5F7;
+      --toast-fg: #111214;
+      --ring: rgba(95, 203, 145, .32);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  html { background: var(--ground); }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, textarea { font: inherit; color: inherit; }
+  button { -webkit-appearance: none; appearance: none; cursor: pointer; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sr-only {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    margin: -1px; padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .wrap {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 18px 16px calc(40px + env(safe-area-inset-bottom));
+  }
+
+  /* header */
+  .top { padding: 4px 2px 12px; }
+  .brand {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -.01em;
+  }
+  .top h1 {
+    margin: 5px 0 0;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.25;
+  }
+
+  /* date bar */
+  .datebar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 2px;
+    background: var(--card);
+    border-radius: 16px;
+    padding: 4px;
+    margin-bottom: 12px;
+  }
+  .daybtn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--quiet);
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .daybtn:active { background: var(--fill); }
+  .daylabel {
+    min-height: 44px;
+    padding: 0 4px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .today-jump {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent-text);
+    background: var(--accent-soft);
+    padding: 2px 7px;
+    border-radius: 999px;
+    line-height: 1.5;
+  }
+
+  /* tip */
+  .tip {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 13px 16px;
+    margin-bottom: 12px;
+  }
+  .tip-label {
+    margin: 0 0 4px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: .01em;
+  }
+  .tip-text {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* blocks */
+  .block {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 18px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .block-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .block-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+  }
+  .save-state {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+    min-height: 16px;
+  }
+  .hint {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--quiet);
+    line-height: 1.45;
+  }
+
+  /* meals */
+  .meal {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 0 0;
+    margin-top: 2px;
+    border-top: 1px solid var(--line);
+  }
+  .meal:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+  .meal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .meal-name {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+  }
+  .photo-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    background: var(--fill);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .photo-btn:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .photo-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .photo-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    border-radius: 14px;
+    background: var(--fill);
+  }
+  .photo-img {
+    width: 72px;
+    height: 72px;
+    flex: none;
+    object-fit: cover;
+    border-radius: 10px;
+    background: var(--fill-strong);
+    display: block;
+  }
+  .photo-remove {
+    margin-left: auto;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--fill-strong);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .text-input {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 14px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--fill);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .text-input::placeholder { color: var(--faint); opacity: 1; }
+  .text-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--ring);
+  }
+  .satiety {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .chip {
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--quiet);
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-text);
+    font-weight: 800;
+  }
+
+  /* water */
+  .water-text {
+    font-size: 13px;
+    color: var(--quiet);
+    white-space: nowrap;
+  }
+  .water-now {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--water);
+    letter-spacing: -.01em;
+  }
+  .cups {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  @media (min-width: 560px) {
+    .cups { grid-template-columns: repeat(8, 1fr); }
+  }
+  .cup {
+    position: relative;
+    min-height: 52px;
+    min-width: 44px;
+    padding: 0;
+    border-radius: 12px 12px 16px 16px;
+    border: 1.5px solid var(--line-strong);
+    background: var(--fill);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cup::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 0;
+    background: var(--water);
+    transition: height .18s ease;
+  }
+  .cup[aria-pressed="true"] { border-color: var(--water); }
+  .cup[aria-pressed="true"]::after { height: 100%; }
+  .cup-num {
+    position: relative;
+    z-index: 1;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--faint);
+  }
+  .cup[aria-pressed="true"] .cup-num { color: #FFFFFF; }
+  @media (prefers-color-scheme: dark) {
+    .cup[aria-pressed="true"] .cup-num { color: #0B1B2B; }
+  }
+
+  /* exercise chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips .chip { border-radius: 999px; padding: 0 16px; font-size: 14px; }
+
+  /* recent accordion */
+  .acc {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 0 16px;
+    margin-bottom: 12px;
+  }
+  .acc summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 56px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+  }
+  .acc summary::-webkit-details-marker { display: none; }
+  .acc-right { display: inline-flex; align-items: center; gap: 8px; }
+  .acc-count { font-size: 12.5px; font-weight: 600; color: var(--quiet); }
+  .chev {
+    width: 9px; height: 9px;
+    border-right: 2px solid var(--quiet);
+    border-bottom: 2px solid var(--quiet);
+    transform: rotate(45deg);
+    transition: transform .18s ease;
+    margin-top: -3px;
+  }
+  .acc[open] .chev { transform: rotate(-135deg); margin-top: 3px; }
+  .recent-list {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 8px;
+    border-top: 1px solid var(--line);
+  }
+  .recent-empty {
+    padding: 14px 0 8px;
+    font-size: 13.5px;
+    color: var(--quiet);
+    line-height: 1.5;
+  }
+  .recent-item {
+    width: 100%;
+    min-height: 60px;
+    padding: 12px 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    text-align: left;
+    color: inherit;
+  }
+  .recent-list li:last-child .recent-item { border-bottom: 0; }
+  .recent-date { font-size: 14px; font-weight: 700; }
+  .recent-item.is-current .recent-date { color: var(--accent-text); }
+  .recent-rel {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+    margin-left: 4px;
+  }
+  .recent-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12.5px; color: var(--quiet); }
+
+  /* actions */
+  .actions { display: flex; flex-direction: column; gap: 10px; margin: 4px 0 14px; }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 54px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+  }
+  .btn:active { transform: scale(.99); }
+  .btn.primary { background: var(--key); color: var(--on-key); }
+  .btn.kakao { background: var(--kakao); color: var(--kakao-text); }
+
+  /* copy fallback */
+  .fallback {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .fallback-msg { margin: 0 0 10px; font-size: 13px; color: var(--quiet); line-height: 1.5; }
+  .fallback-text {
+    display: block;
+    width: 100%;
+    min-height: 220px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line-strong);
+    background: var(--fill);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.55;
+    resize: vertical;
+  }
+
+  .footnote {
+    margin: 4px 8px 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--faint);
+    text-align: center;
+  }
+
+  /* toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 12px);
+    z-index: 50;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    padding: 12px 18px;
+    border-radius: 14px;
+    background: var(--toast-bg);
+    color: var(--toast-fg);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.45;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .18s ease, transform .18s ease;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .18);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <p class="brand">앤피트 이윤균 건강운동관리사</p>
+    <h1>오늘의 식단 기록</h1>
+  </header>
+
+  <nav class="datebar" aria-label="날짜 이동">
+    <button id="prevDay" class="daybtn" type="button" aria-label="어제 기록 보기">&lt; 어제</button>
+    <button id="dayLabel" class="daylabel" type="button" aria-label="오늘 날짜"></button>
+    <button id="nextDay" class="daybtn" type="button" aria-label="내일 기록 보기">내일 &gt;</button>
+  </nav>
+
+  <section class="tip" aria-label="오늘의 한 줄 팁">
+    <p class="tip-label">오늘의 한 줄 팁</p>
+    <p id="tipText" class="tip-text"></p>
+  </section>
+
+  <section class="block" aria-labelledby="mealsTitle">
+    <div class="block-head">
+      <h2 id="mealsTitle" class="block-title">끼니 기록</h2>
+      <span id="saveState" class="save-state" aria-live="polite"></span>
+    </div>
+    <div id="meals"></div>
+  </section>
+
+  <section class="block" aria-labelledby="waterTitle">
+    <div class="block-head">
+      <h2 id="waterTitle" class="block-title">물 마시기</h2>
+      <span class="water-text"><span id="waterNow" class="water-now">0L</span> / 2.0L</span>
+    </div>
+    <div id="cups" class="cups" role="group" aria-label="물 250ml 컵 8개"></div>
+    <p class="hint">한 컵은 250ml예요. 마신 만큼 눌러 주세요. 한 번 더 누르면 취소돼요.</p>
+  </section>
+
+  <section class="block" aria-labelledby="exTitle">
+    <div class="block-head">
+      <h2 id="exTitle" class="block-title">오늘 운동</h2>
+    </div>
+    <div id="exChips" class="chips" role="group" aria-label="운동 종류 선택"></div>
+    <label class="field">
+      <span class="sr-only">오늘 운동 메모</span>
+      <input id="exNote" class="text-input" type="text" maxlength="80" placeholder="어떤 운동을 얼마나 했는지 한 줄로 적어 주세요" autocomplete="off" enterkeyhint="done">
+    </label>
+  </section>
+
+  <section class="block" aria-labelledby="condTitle">
+    <div class="block-head">
+      <h2 id="condTitle" class="block-title">한 줄 컨디션</h2>
+    </div>
+    <label class="field">
+      <span class="sr-only">오늘 컨디션과 소감</span>
+      <input id="condition" class="text-input" type="text" maxlength="120" placeholder="오늘 몸은 어땠는지 한 줄로 적어 주세요" autocomplete="off" enterkeyhint="done">
+    </label>
+  </section>
+
+  <details class="acc" id="recent">
+    <summary>
+      <span>최근 7일 기록</span>
+      <span class="acc-right"><span id="recentCount" class="acc-count"></span><span class="chev" aria-hidden="true"></span></span>
+    </summary>
+    <ul id="recentList" class="recent-list"></ul>
+  </details>
+
+  <div class="actions">
+    <button id="copyBtn" class="btn primary" type="button">오늘 기록 복사하기</button>
+    <a id="kakaoBtn" class="btn kakao" href="https://pf.kakao.com/_JrmkX" target="_blank" rel="noopener noreferrer">카톡 채널로 보내기</a>
+  </div>
+
+  <div id="fallback" class="fallback" hidden>
+    <p class="fallback-msg">복사가 안 되면 아래 글을 길게 눌러 전체 선택한 뒤 복사해 주세요.</p>
+    <textarea id="fallbackText" class="fallback-text" readonly rows="12" aria-label="복사할 식단 기록"></textarea>
+  </div>
+
+  <p class="footnote">기록은 내 폰에만 안전하게 저장돼요. 앱 설치나 회원가입 없이 매일 쓸 수 있어요.</p>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var MEALS = [
+    { id: 'breakfast', name: '아침', placeholder: '예: 현미밥 반 공기, 된장국' },
+    { id: 'lunch', name: '점심', placeholder: '예: 닭가슴살 샐러드, 고구마 1개' },
+    { id: 'dinner', name: '저녁', placeholder: '예: 고기 150g, 채소 쌈' },
+    { id: 'snack', name: '간식', placeholder: '예: 아몬드 한 줌, 바나나' }
+  ];
+  var SATIETY = ['조금 출출', '딱 적당', '조금 과식'];
+  var EXERCISES = ['걷기', '유산소', '근력운동', '스트레칭', '휴식'];
+  var TIPS = [
+    '운동을 시작한 첫 달엔 식욕이 올라올 수 있어요. 굶기보다 단백질과 물을 먼저 챙겨 보세요.',
+    '과식한 다음 날 바로 굶으면 저녁에 다시 터질 수 있어요. 평소처럼 먹고 물 한 잔부터 시작해 보세요.',
+    '물은 몰아서 마시기보다 한두 시간마다 한 컵씩 나눠 마시는 편이 편해요.',
+    '저녁 약속이 있는 날은 점심을 조금 가볍게, 오후에 물을 한 컵 더 채워 두세요.',
+    '배가 많이 고픈 건 끼니 시간이 늦었다는 신호일 수 있어요. 기록으로 시간을 한번 돌아보세요.',
+    '외식한 날은 양을 재지 않아도 괜찮아요. 무엇을 먹었는지만 남겨도 다음 선택이 쉬워져요.',
+    '주말에도 기록을 이어 두면 월요일 아침이 훨씬 가볍게 느껴져요.'
+  ];
+  var PREFIX = 'anfit-meal-v1:';
+  var DAYS = ['일', '월', '화', '수', '목', '금', '토'];
+  var CUP_COUNT = 8;
+  var KAKAO_URL = 'https://pf.kakao.com/_JrmkX';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var mealsWrap = $('meals');
+  var cupsEl = $('cups');
+  var waterNow = $('waterNow');
+  var exWrap = $('exChips');
+  var exNote = $('exNote');
+  var conditionInput = $('condition');
+  var dayLabel = $('dayLabel');
+  var prevDay = $('prevDay');
+  var nextDay = $('nextDay');
+  var saveStateEl = $('saveState');
+  var tipText = $('tipText');
+  var recentEl = $('recent');
+  var recentCount = $('recentCount');
+  var recentList = $('recentList');
+  var copyBtn = $('copyBtn');
+  var kakaoBtn = $('kakaoBtn');
+  var fallback = $('fallback');
+  var fallbackText = $('fallbackText');
+  var toastEl = $('toast');
+
+  /* ---------- date helpers ---------- */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function localKey(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function parseKey(k) {
+    var p = k.split('-');
+    return new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+  }
+  function addDays(d, n) {
+    var x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    x.setDate(x.getDate() + n);
+    return x;
+  }
+  function dateLong(d) {
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + DAYS[d.getDay()] + '요일';
+  }
+
+  /* ---------- storage ---------- */
+  function storageGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function storageSet(k, v) { localStorage.setItem(k, v); }
+  function storageRemove(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function isQuotaError(e) {
+    if (!e) return false;
+    return e.name === 'QuotaExceededError' || e.name === 'NS_ERROR_DOM_QUOTA_REACHED' || e.code === 22 || e.code === 1014;
+  }
+
+  function blankRecord() {
+    var r = { meals: {}, water: 0, exercise: [], exNote: '', condition: '' };
+    MEALS.forEach(function (m) { r.meals[m.id] = { menu: '', satiety: '', photo: '' }; });
+    return r;
+  }
+  function normalize(raw) {
+    var r = blankRecord();
+    if (!raw || typeof raw !== 'object') return r;
+    if (raw.meals && typeof raw.meals === 'object') {
+      MEALS.forEach(function (m) {
+        var x = raw.meals[m.id];
+        if (x && typeof x === 'object') {
+          r.meals[m.id].menu = typeof x.menu === 'string' ? x.menu : '';
+          r.meals[m.id].satiety = SATIETY.indexOf(x.satiety) >= 0 ? x.satiety : '';
+          r.meals[m.id].photo = (typeof x.photo === 'string' && x.photo.indexOf('data:image') === 0) ? x.photo : '';
+        }
+      });
+    }
+    r.water = Math.max(0, Math.min(CUP_COUNT, parseInt(raw.water, 10) || 0));
+    if (Array.isArray(raw.exercise)) {
+      r.exercise = EXERCISES.filter(function (n) { return raw.exercise.indexOf(n) >= 0; });
+    }
+    r.exNote = typeof raw.exNote === 'string' ? raw.exNote : '';
+    r.condition = typeof raw.condition === 'string' ? raw.condition : '';
+    return r;
+  }
+  function loadRecord(key) {
+    var s = storageGet(PREFIX + key);
+    if (!s) return blankRecord();
+    try { return normalize(JSON.parse(s)); } catch (e) { return blankRecord(); }
+  }
+  function mealFilled(x) { return !!(x.menu.trim() || x.satiety || x.photo); }
+  function isEmptyRecord(r) {
+    if (r.water > 0) return false;
+    if (r.exercise.length || r.exNote.trim() || r.condition.trim()) return false;
+    for (var i = 0; i < MEALS.length; i++) {
+      if (mealFilled(r.meals[MEALS[i].id])) return false;
+    }
+    return true;
+  }
+  function litersText(cups) { return String(Math.round(cups * 0.25 * 100) / 100); }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* ---------- state ---------- */
+  var todayAtLoad = localKey(new Date());
+  var currentKey = todayAtLoad;
+  var rec = loadRecord(currentKey);
+  var saveTimer = null;
+  var pending = false;
+
+  function setSaveState(t) { saveStateEl.textContent = t || ''; }
+
+  function persist(quotaMealId) {
+    var key = currentKey;
+    var r = rec;
+    try {
+      if (isEmptyRecord(r)) storageRemove(PREFIX + key);
+      else storageSet(PREFIX + key, JSON.stringify(r));
+      if (saveStateEl.textContent !== '사진 없이 저장됨') setSaveState('저장됨');
+      return true;
+    } catch (err) {
+      if (isQuotaError(err) && quotaMealId && r.meals[quotaMealId] && r.meals[quotaMealId].photo) {
+        r.meals[quotaMealId].photo = '';
+        renderMealPhoto(quotaMealId);
+        try {
+          if (isEmptyRecord(r)) storageRemove(PREFIX + key);
+          else storageSet(PREFIX + key, JSON.stringify(r));
+          setSaveState('사진 없이 저장됨');
+          showToast('저장 공간이 부족해 사진은 넣지 못했어요. 사진 없이 기록만 저장했어요.', 3600);
+          renderRecent();
+          return true;
+        } catch (e2) { /* fall through */ }
+      }
+      setSaveState('저장 못 함');
+      showToast('저장 공간이 부족해 기록을 저장하지 못했어요. 사진을 지우고 다시 시도해 주세요.', 3800);
+      return false;
+    }
+  }
+
+  function scheduleSave() {
+    pending = true;
+    setSaveState('저장 중');
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      saveTimer = null;
+      pending = false;
+      persist(null);
+      renderRecent();
+    }, 200);
+  }
+  function flushSave() {
+    if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
+    if (pending) { pending = false; persist(null); }
+  }
+
+  /* ---------- toast ---------- */
+  var toastTimer = null;
+  function showToast(msg, ms) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, ms || 2600);
+  }
+
+  /* ---------- photo ---------- */
+  function compressImage(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var maxW = 720;
+          var scale = Math.min(1, maxW / img.naturalWidth);
+          var w = Math.max(1, Math.round(img.naturalWidth * scale));
+          var h = Math.max(1, Math.round(img.naturalHeight * scale));
+          var c = document.createElement('canvas');
+          c.width = w;
+          c.height = h;
+          var ctx = c.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          var q = 0.72;
+          var data = c.toDataURL('image/jpeg', q);
+          while (data.length > 220000 && q > 0.42) {
+            q -= 0.08;
+            data = c.toDataURL('image/jpeg', q);
+          }
+          URL.revokeObjectURL(url);
+          resolve(data);
+        } catch (e) {
+          URL.revokeObjectURL(url);
+          reject(e);
+        }
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        reject(new Error('image load failed'));
+      };
+      img.src = url;
+    });
+  }
+
+  /* ---------- build meals ---------- */
+  var mealEls = {};
+  MEALS.forEach(function (m) {
+    var art = document.createElement('article');
+    art.className = 'meal';
+    art.setAttribute('data-meal', m.id);
+    art.innerHTML =
+      '<div class="meal-head">' +
+        '<h3 class="meal-name">' + m.name + '</h3>' +
+        '<label class="photo-btn">' +
+          '<span class="photo-btn-text">사진 첨부</span>' +
+          '<input class="photo-input" type="file" accept="image/*" capture="environment" aria-label="' + m.name + ' 사진 첨부">' +
+        '</label>' +
+      '</div>' +
+      '<div class="photo-box" hidden>' +
+        '<img class="photo-img" alt="' + m.name + ' 사진" decoding="async">' +
+        '<button type="button" class="photo-remove">사진 빼기</button>' +
+      '</div>' +
+      '<label class="field">' +
+        '<span class="sr-only">' + m.name + ' 메뉴</span>' +
+        '<input class="text-input menu-input" type="text" maxlength="80" placeholder="' + m.placeholder + '" autocomplete="off" enterkeyhint="done">' +
+      '</label>' +
+      '<div class="satiety" role="group" aria-label="' + m.name + ' 포만감">' +
+        SATIETY.map(function (s) {
+          return '<button type="button" class="chip satiety-chip" data-val="' + s + '" aria-pressed="false">' + s + '</button>';
+        }).join('') +
+      '</div>';
+    mealsWrap.appendChild(art);
+
+    var info = {
+      root: art,
+      input: art.querySelector('.menu-input'),
+      photoBox: art.querySelector('.photo-box'),
+      photoImg: art.querySelector('.photo-img'),
+      photoRemove: art.querySelector('.photo-remove'),
+      photoInput: art.querySelector('.photo-input'),
+      satietyBtns: Array.prototype.slice.call(art.querySelectorAll('.satiety-chip'))
+    };
+    mealEls[m.id] = info;
+
+    info.input.addEventListener('input', function () {
+      rec.meals[m.id].menu = info.input.value;
+      scheduleSave();
+    });
+
+    info.satietyBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var val = btn.getAttribute('data-val');
+        rec.meals[m.id].satiety = rec.meals[m.id].satiety === val ? '' : val;
+        renderMealSatiety(m.id);
+        scheduleSave();
+      });
+    });
+
+    info.photoRemove.addEventListener('click', function () {
+      rec.meals[m.id].photo = '';
+      renderMealPhoto(m.id);
+      pending = false;
+      if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
+      persist(null);
+      renderRecent();
+    });
+
+    info.photoInput.addEventListener('change', function () {
+      var file = info.photoInput.files && info.photoInput.files[0];
+      info.photoInput.value = '';
+      if (!file) return;
+      if (file.type && file.type.indexOf('image/') !== 0) {
+        showToast('사진 파일만 첨부할 수 있어요.');
+        return;
+      }
+      var targetKey = currentKey;
+      var mealId = m.id;
+      showToast('사진을 줄여서 넣는 중이에요...', 1600);
+      compressImage(file).then(function (dataUrl) {
+        if (targetKey === currentKey) {
+          rec.meals[mealId].photo = dataUrl;
+          renderMealPhoto(mealId);
+          pending = false;
+          if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
+          persist(mealId);
+          renderRecent();
+        } else {
+          var r = loadRecord(targetKey);
+          r.meals[mealId].photo = dataUrl;
+          try {
+            storageSet(PREFIX + targetKey, JSON.stringify(r));
+          } catch (e) {
+            showToast('저장 공간이 부족해 사진을 넣지 못했어요.');
+          }
+        }
+      }).catch(function () {
+        showToast('사진을 읽지 못했어요. 다른 사진으로 다시 시도해 주세요.');
+      });
+    });
+  });
+
+  function renderMealPhoto(id) {
+    var info = mealEls[id];
+    var p = rec.meals[id].photo;
+    if (p) {
+      info.photoImg.src = p;
+      info.photoBox.hidden = false;
+    } else {
+      info.photoBox.hidden = true;
+      info.photoImg.removeAttribute('src');
+    }
+  }
+  function renderMealSatiety(id) {
+    var info = mealEls[id];
+    var val = rec.meals[id].satiety;
+    info.satietyBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-val') === val ? 'true' : 'false');
+    });
+  }
+  function renderMeal(id) {
+    var info = mealEls[id];
+    info.input.value = rec.meals[id].menu;
+    renderMealSatiety(id);
+    renderMealPhoto(id);
+  }
+
+  /* ---------- build water ---------- */
+  for (var ci = 1; ci <= CUP_COUNT; ci++) {
+    (function (i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cup';
+      b.setAttribute('data-index', String(i));
+      b.setAttribute('aria-label', i + '번째 컵 250ml');
+      b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = '<span class="cup-num">' + i + '</span>';
+      cupsEl.appendChild(b);
+    })(ci);
+  }
+  cupsEl.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.cup') : null;
+    if (!b) return;
+    var idx = parseInt(b.getAttribute('data-index'), 10);
+    rec.water = (rec.water === idx) ? idx - 1 : idx;
+    renderWater();
+    scheduleSave();
+  });
+  function renderWater() {
+    var cups = cupsEl.querySelectorAll('.cup');
+    for (var i = 0; i < cups.length; i++) {
+      var n = parseInt(cups[i].getAttribute('data-index'), 10);
+      cups[i].setAttribute('aria-pressed', n <= rec.water ? 'true' : 'false');
+    }
+    waterNow.textContent = litersText(rec.water) + 'L';
+  }
+
+  /* ---------- build exercise ---------- */
+  EXERCISES.forEach(function (name) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip ex-chip';
+    b.setAttribute('data-val', name);
+    b.setAttribute('aria-pressed', 'false');
+    b.textContent = name;
+    exWrap.appendChild(b);
+  });
+  exWrap.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.ex-chip') : null;
+    if (!b) return;
+    var name = b.getAttribute('data-val');
+    if (name === '휴식') {
+      rec.exercise = rec.exercise.indexOf('휴식') >= 0 ? [] : ['휴식'];
+    } else {
+      rec.exercise = rec.exercise.filter(function (x) { return x !== '휴식'; });
+      if (rec.exercise.indexOf(name) >= 0) {
+        rec.exercise = rec.exercise.filter(function (x) { return x !== name; });
+      } else {
+        rec.exercise.push(name);
+      }
+      rec.exercise = EXERCISES.filter(function (x) { return rec.exercise.indexOf(x) >= 0; });
+    }
+    renderExercise();
+    scheduleSave();
+  });
+  function renderExercise() {
+    var chips = exWrap.querySelectorAll('.ex-chip');
+    for (var i = 0; i < chips.length; i++) {
+      var n = chips[i].getAttribute('data-val');
+      chips[i].setAttribute('aria-pressed', rec.exercise.indexOf(n) >= 0 ? 'true' : 'false');
+    }
+  }
+
+  exNote.addEventListener('input', function () {
+    rec.exNote = exNote.value;
+    scheduleSave();
+  });
+  conditionInput.addEventListener('input', function () {
+    rec.condition = conditionInput.value;
+    scheduleSave();
+  });
+
+  /* ---------- date bar & tip ---------- */
+  function renderDateBar() {
+    var d = parseKey(currentKey);
+    var isToday = currentKey === localKey(new Date());
+    dayLabel.innerHTML = '';
+    dayLabel.appendChild(document.createTextNode(isToday ? ('오늘 (' + dateLong(d) + ')') : dateLong(d)));
+    if (!isToday) {
+      var pill = document.createElement('span');
+      pill.className = 'today-jump';
+      pill.textContent = '오늘로';
+      dayLabel.appendChild(pill);
+    }
+    dayLabel.setAttribute('aria-label', isToday ? '오늘 날짜' : '오늘로 돌아가기');
+  }
+  function renderTip() {
+    var now = new Date();
+    var start = new Date(now.getFullYear(), 0, 0);
+    var doy = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - start) / 86400000);
+    tipText.textContent = TIPS[((doy % TIPS.length) + TIPS.length) % TIPS.length];
+  }
+
+  function renderRecent() {
+    var today = new Date();
+    var items = [];
+    for (var i = 0; i < 7; i++) {
+      var d = addDays(today, -i);
+      var k = localKey(d);
+      var r = (k === currentKey) ? rec : loadRecord(k);
+      if (isEmptyRecord(r)) continue;
+      var mealCount = 0;
+      MEALS.forEach(function (m) { if (mealFilled(r.meals[m.id])) mealCount++; });
+      items.push({ key: k, d: d, r: r, mealCount: mealCount, ago: i });
+    }
+    recentCount.textContent = items.length ? (items.length + '일 기록') : '기록 없음';
+    recentList.innerHTML = '';
+    if (!items.length) {
+      var li0 = document.createElement('li');
+      li0.className = 'recent-empty';
+      li0.textContent = '최근 7일 동안 저장된 기록이 없어요. 오늘 끼니부터 한 칸씩 적어 보세요.';
+      recentList.appendChild(li0);
+      return;
+    }
+    items.forEach(function (it) {
+      var li = document.createElement('li');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'recent-item' + (it.key === currentKey ? ' is-current' : '');
+      btn.setAttribute('data-key', it.key);
+      var bits = [];
+      bits.push('끼니 ' + it.mealCount);
+      bits.push('물 ' + litersText(it.r.water) + 'L');
+      bits.push(it.r.exercise.length ? it.r.exercise.join(', ') : '운동 없음');
+      var rel = it.ago === 0 ? '오늘' : (it.ago === 1 ? '어제' : it.ago + '일 전');
+      btn.innerHTML =
+        '<span class="recent-date">' + dateLong(it.d) + '<span class="recent-rel">' + rel + '</span></span>' +
+        '<span class="recent-meta">' + bits.map(function (x) { return '<span>' + escapeHtml(x) + '</span>'; }).join('') + '</span>';
+      btn.addEventListener('click', function () {
+        recentEl.open = false;
+        if (it.key !== currentKey) goTo(it.key);
+      });
+      li.appendChild(btn);
+      recentList.appendChild(li);
+    });
+  }
+
+  function renderAll() {
+    renderDateBar();
+    MEALS.forEach(function (m) { renderMeal(m.id); });
+    renderWater();
+    renderExercise();
+    exNote.value = rec.exNote;
+    conditionInput.value = rec.condition;
+    setSaveState(isEmptyRecord(rec) ? '' : '저장됨');
+  }
+
+  function goTo(key) {
+    flushSave();
+    currentKey = key;
+    rec = loadRecord(key);
+    hideFallback();
+    renderAll();
+    renderRecent();
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+  }
+
+  prevDay.addEventListener('click', function () { goTo(localKey(addDays(parseKey(currentKey), -1))); });
+  nextDay.addEventListener('click', function () { goTo(localKey(addDays(parseKey(currentKey), 1))); });
+  dayLabel.addEventListener('click', function () {
+    var k = localKey(new Date());
+    if (k !== currentKey) goTo(k);
+  });
+
+  /* ---------- copy & kakao ---------- */
+  function buildCopyText() {
+    var d = parseKey(currentKey);
+    var lines = ['[앤피트 식단 기록] ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + DAYS[d.getDay()] + '요일', ''];
+    MEALS.forEach(function (m) {
+      var x = rec.meals[m.id];
+      var menu = x.menu.trim();
+      if (menu || x.satiety || x.photo) {
+        var line = m.name + ': ' + (menu || (x.photo ? '사진 기록' : '메뉴 미입력'));
+        if (x.satiety) line += ' (' + x.satiety + ')';
+        lines.push(line);
+      } else {
+        lines.push(m.name + ': 기록 없음');
+      }
+    });
+    lines.push('');
+    lines.push('물: ' + litersText(rec.water) + 'L (' + rec.water + '/8컵)');
+    var ex = EXERCISES.filter(function (n) { return rec.exercise.indexOf(n) >= 0; });
+    var exLine = '운동: ' + (ex.length ? ex.join(', ') : '기록 없음');
+    if (rec.exNote.trim()) exLine += ' / ' + rec.exNote.trim();
+    lines.push(exLine);
+    if (rec.condition.trim()) lines.push('소감: ' + rec.condition.trim());
+    return lines.join('\n');
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+  function copyToClipboard(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () {
+        return legacyCopy(text);
+      });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function showFallback(text) {
+    fallbackText.value = text;
+    fallback.hidden = false;
+    try {
+      fallbackText.focus();
+      fallbackText.select();
+      fallbackText.setSelectionRange(0, text.length);
+    } catch (e) {}
+    try { fallback.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+  }
+  function hideFallback() {
+    fallback.hidden = true;
+    fallbackText.value = '';
+  }
+  fallbackText.addEventListener('click', function () {
+    try { fallbackText.select(); fallbackText.setSelectionRange(0, fallbackText.value.length); } catch (e) {}
+  });
+
+  copyBtn.addEventListener('click', function () {
+    flushSave();
+    renderRecent();
+    var text = buildCopyText();
+    copyToClipboard(text).then(function (ok) {
+      if (ok) {
+        hideFallback();
+        showToast('기록을 복사했어요. 카톡 채널에 붙여 넣어 주세요.', 3000);
+      } else {
+        showFallback(text);
+        showToast('복사가 안 돼요. 아래 글을 길게 눌러 복사해 주세요.', 3800);
+      }
+    });
+  });
+
+  kakaoBtn.addEventListener('click', function () {
+    flushSave();
+    showToast('카톡 채널을 열었어요. 복사한 기록을 대화창에 붙여 넣어 보내 주세요.', 4200);
+  });
+
+  /* ---------- lifecycle ---------- */
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') {
+      flushSave();
+    } else {
+      var nowKey = localKey(new Date());
+      if (currentKey === todayAtLoad && nowKey !== todayAtLoad) {
+        todayAtLoad = nowKey;
+        goTo(nowKey);
+      }
+    }
+  });
+  window.addEventListener('pagehide', flushSave);
+  window.addEventListener('beforeunload', flushSave);
+
+  /* ---------- init ---------- */
+  renderTip();
+  renderAll();
+  renderRecent();
+})();
+</script>
+</body>
+</html>
